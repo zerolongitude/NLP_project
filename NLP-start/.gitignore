@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+attempts.jsonl
+logs/
+runs/
+models/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+.vscode/
+.idea/
