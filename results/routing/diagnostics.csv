@@ -1,0 +1,13 @@
+split,model,branch,eligible,valid,truncated,format,invalid_rewrite,endpoints,unknown,other,missed_valid,missed_ids
+original24,4B,P,12,6,2,4,0,0,0,0,0,
+original24,4B,D,12,12,0,0,0,0,0,0,2,8 16
+original24,14B,P,12,8,0,4,0,0,0,0,0,
+original24,14B,D,12,9,0,0,0,0,1,2,1,2
+extension76,4B,P,38,3,29,3,1,1,1,0,0,
+extension76,4B,D,38,28,7,0,0,0,1,2,9,25 34 37 53 59 63 71 82 98
+extension76,14B,P,38,6,4,19,4,3,2,0,0,
+extension76,14B,D,38,26,5,0,0,0,4,3,1,26
+pooled100,4B,P,50,9,31,7,1,1,1,0,0,
+pooled100,4B,D,50,40,7,0,0,0,1,2,11,8 16 25 34 37 53 59 63 71 82 98
+pooled100,14B,P,50,14,4,23,4,3,2,0,0,
+pooled100,14B,D,50,35,5,0,0,0,5,5,2,2 26

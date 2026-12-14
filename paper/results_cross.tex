@@ -1,0 +1,30 @@
+% Include with \input{results_cross.tex} and \usepackage{graphicx}.
+% Place the two PNG figures beside the main LaTeX file or adjust the paths.
+\paragraph{Cross-model evaluation.}
+We compared Qwen3-4B-Thinking-2507 and Qwen3-14B-AWQ with thinking enabled. We held user prompts, request seeds, the verifier and the 8,192-token output limit fixed. The checkpoints differ in training and quantization, so this comparison cannot isolate parameter count. We replayed independent proof (P), disproof (D) and direction-selection calls. PD and DP stop at the first valid certificate. Routing pays for a direction choice and, if parseable, attempts the selected branch once. Costs include generated reasoning tokens. Token counts alone cannot establish GPU latency or monetary cost.
+
+\paragraph{Routing closed most of the coverage gap.}
+On the 76 new identities, DP solved 31 with 4B and 32 with 14B, a difference of 1.3 percentage points (95\% paired bootstrap interval $-7.9$ to $10.5$). The routed policy improved from 22 to 31 solves (difference $11.8$ points, interval $1.3$ to $22.4$). Holding the 14B solver fixed, replacing only the 4B router with the 14B router also increased coverage from 22 to 31. We resampled the 38 matched pairs with replacement 50,000 times at one decoding seed. The intervals describe variation across pairs under the recorded decodes.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.93\textwidth]{figures/05_extension_policies.png}
+\caption{Strict solves and output tokens per identity on the extension. PD and DP have identical coverage by construction. The 4B router missed nine available countermodels. The 14B router missed one.}
+\label{fig:cross-policies}
+\end{figure*}
+
+\paragraph{Cost of choosing a direction.}
+At 4B, DP solved nine more extension items than routing while using 3.2\% fewer output tokens. At 14B, routing used 570,906 output tokens versus 662,273 for DP, a 13.8\% reduction at the cost of one solve. At both checkpoints, trying D first saved tokens relative to PD (18.9\% and 18.0\%, respectively).
+
+\paragraph{Proof generation.}
+Among 38 true extension identities, the number of proof attempts reaching the limit fell from 29 to four. Strictly valid proofs increased from three to six. Of 19 normally terminated 14B proof attempts rejected for format, the existing notation audit recovered only one valid certificate. After notation normalization, DP solved 34 extension items with 4B and 33 with 14B.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.93\textwidth]{figures/06_proof_and_routing.png}
+\caption{Left: proof outcomes on the 38 true extension items. Length stops take precedence over format errors. Right: verified solutions for all four router and solver combinations on 76 items.}
+\label{fig:cross-branches}
+\end{figure*}
+
+\paragraph{Exploratory branch specialization.}
+Across the 100 pooled items, strict proof successes increased from nine to 14 while disproof successes decreased from 40 to 35. Both checkpoints therefore solved 49 items with DP, with 37 successes in common. A post hoc replay using 4B for D and 14B for P solved 54 items (34 of 76 on the extension). We selected this assignment after examining branch scores. It requires independent validation.

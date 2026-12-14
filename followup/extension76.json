@@ -1,0 +1,2004 @@
+[
+  {
+    "id": 25,
+    "split": "extension76",
+    "pair_id": 19,
+    "rule": "AC",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(((y*(x*(w*w)))*x)*(y*z))",
+    "rhs": "((z*z)*(((w*w)*(y*x))*x))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 26,
+    "split": "extension76",
+    "pair_id": 44,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((x*w)*(w*((z*y)*w)))",
+    "rhs": "((z*y)*(z*(((x*y)*(w*w))*w)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 27,
+    "split": "extension76",
+    "pair_id": 36,
+    "rule": "CI",
+    "laws": [
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(((y*(z*w))*w)*(z*z))",
+    "rhs": "((((z*w)*((y*y)*(y*y)))*w)*(z*z))",
+    "reference": "P",
+    "steps": [
+      "(((y*(z*w))*w)*(z*z))",
+      "((((y*y)*(z*w))*w)*(z*z))",
+      "(((((y*y)*(y*y))*(z*w))*w)*(z*z))",
+      "((((z*w)*((y*y)*(y*y)))*w)*(z*z))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 3
+  },
+  {
+    "id": 28,
+    "split": "extension76",
+    "pair_id": 30,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "(((x*(z*(z*w)))*z)*z)",
+    "rhs": "((z*((z*(x*z))*z))*w)",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 29,
+    "split": "extension76",
+    "pair_id": 33,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "((y*((x*w)*w))*((y*x)*x))",
+    "rhs": "(x*(x*((w*y)*((y*x)*w))))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 30,
+    "split": "extension76",
+    "pair_id": 47,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "(((x*w)*(y*z))*(((x*x)*z)*z))",
+    "rhs": "(x*(w*(y*(z*(x*(x*(z*z)))))))",
+    "reference": "P",
+    "steps": [
+      "(((x*w)*(y*z))*(((x*x)*z)*z))",
+      "((x*w)*((y*z)*(((x*x)*z)*z)))",
+      "((x*w)*((y*z)*((x*x)*(z*z))))",
+      "(x*(w*((y*z)*((x*x)*(z*z)))))",
+      "(x*(w*((y*z)*(x*(x*(z*z))))))",
+      "(x*(w*(y*(z*(x*(x*(z*z)))))))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 5
+  },
+  {
+    "id": 31,
+    "split": "extension76",
+    "pair_id": 50,
+    "rule": "AC",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((((w*x)*y)*z)*((w*(x*x))*w))",
+    "rhs": "(((w*(y*x))*w)*(((w*x)*y)*z))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 32,
+    "split": "extension76",
+    "pair_id": 40,
+    "rule": "CI",
+    "laws": [
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "((y*x)*(((z*y)*((x*y)*z))*x))",
+    "rhs": "((x*(w*y))*(((z*(y*y))*((x*(y*y))*z))*x))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 33,
+    "split": "extension76",
+    "pair_id": 34,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((y*((y*y)*x))*(w*((y*y)*w)))",
+    "rhs": "((y*((((w*y)*y)*w)*(y*y)))*((w*y)*(x*x)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 1,
+      "y": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 34,
+    "split": "extension76",
+    "pair_id": 22,
+    "rule": "ACI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(((y*z)*z)*((x*y)*z))",
+    "rhs": "(((y*z)*z)*((((x*(x*(y*y)))*w)*x)*(y*z)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 35,
+    "split": "extension76",
+    "pair_id": 16,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "(y*(((z*x)*x)*(w*z)))",
+    "rhs": "(((y*((z*x)*x))*w)*z)",
+    "reference": "P",
+    "steps": [
+      "(y*(((z*x)*x)*(w*z)))",
+      "((y*((z*x)*x))*(w*z))",
+      "(((y*((z*x)*x))*w)*z)"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 2
+  },
+  {
+    "id": 36,
+    "split": "extension76",
+    "pair_id": 24,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((((w*z)*w)*(x*(y*z)))*y)",
+    "rhs": "((((w*z)*w)*((y*(x*z))*(x*(y*x))))*z)",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 37,
+    "split": "extension76",
+    "pair_id": 23,
+    "rule": "ACI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(x*((w*z)*(z*(w*x))))",
+    "rhs": "((x*x)*(((w*z)*z)*(w*y)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 1,
+      "x": 1,
+      "y": 0,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 38,
+    "split": "extension76",
+    "pair_id": 24,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((((w*z)*w)*(x*(y*z)))*y)",
+    "rhs": "((((w*z)*w)*((x*(x*x))*(y*(z*z))))*y)",
+    "reference": "P",
+    "steps": [
+      "((((w*z)*w)*(x*(y*z)))*y)",
+      "((((w*z)*w)*(x*(y*(z*z))))*y)",
+      "((((w*z)*w)*((x*x)*(y*(z*z))))*y)",
+      "((((w*z)*w)*((x*(x*x))*(y*(z*z))))*y)"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 3
+  },
+  {
+    "id": 39,
+    "split": "extension76",
+    "pair_id": 38,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((w*x)*(w*(x*(w*y))))",
+    "rhs": "((((y*w)*x)*w)*(x*w))",
+    "reference": "P",
+    "steps": [
+      "((w*x)*(w*(x*(w*y))))",
+      "((w*(x*(w*y)))*(w*x))",
+      "(((x*(w*y))*w)*(w*x))",
+      "(((x*(y*w))*w)*(w*x))",
+      "((((y*w)*x)*w)*(w*x))",
+      "((((y*w)*x)*w)*(x*w))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 5
+  },
+  {
+    "id": 40,
+    "split": "extension76",
+    "pair_id": 17,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((z*(y*(y*(x*x))))*(w*(x*w)))",
+    "rhs": "(((y*(y*(x*x)))*z)*(w*(x*w)))",
+    "reference": "P",
+    "steps": [
+      "((z*(y*(y*(x*x))))*(w*(x*w)))",
+      "(((y*(y*(x*x)))*z)*(w*(x*w)))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 1
+  },
+  {
+    "id": 41,
+    "split": "extension76",
+    "pair_id": 50,
+    "rule": "AC",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((((w*x)*y)*z)*((w*(x*x))*w))",
+    "rhs": "(((w*(x*x))*w)*(((w*x)*y)*z))",
+    "reference": "P",
+    "steps": [
+      "((((w*x)*y)*z)*((w*(x*x))*w))",
+      "(((w*(x*x))*w)*(((w*x)*y)*z))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 1
+  },
+  {
+    "id": 42,
+    "split": "extension76",
+    "pair_id": 20,
+    "rule": "ACI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "((x*z)*(((z*x)*x)*(y*w)))",
+    "rhs": "((x*z)*(((z*(x*x))*((z*z)*(x*x)))*(y*w)))",
+    "reference": "P",
+    "steps": [
+      "((x*z)*(((z*x)*x)*(y*w)))",
+      "((x*z)*((z*(x*x))*(y*w)))",
+      "((x*z)*(((z*(x*x))*(z*(x*x)))*(y*w)))",
+      "((x*z)*(((z*(x*x))*((z*z)*(x*x)))*(y*w)))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 3
+  },
+  {
+    "id": 43,
+    "split": "extension76",
+    "pair_id": 35,
+    "rule": "AC",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(z*((w*(z*x))*(y*x)))",
+    "rhs": "((w*((z*x)*(y*x)))*z)",
+    "reference": "P",
+    "steps": [
+      "(z*((w*(z*x))*(y*x)))",
+      "(((w*(z*x))*(y*x))*z)",
+      "((w*((z*x)*(y*x)))*z)"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 2
+  },
+  {
+    "id": 44,
+    "split": "extension76",
+    "pair_id": 46,
+    "rule": "AC",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((((z*w)*y)*y)*(w*(w*y)))",
+    "rhs": "((w*y)*(y*(((w*z)*y)*w)))",
+    "reference": "P",
+    "steps": [
+      "((((z*w)*y)*y)*(w*(w*y)))",
+      "((y*((z*w)*y))*(w*(w*y)))",
+      "(((y*((z*w)*y))*w)*(w*y))",
+      "(((y*((w*z)*y))*w)*(w*y))",
+      "((y*(((w*z)*y)*w))*(w*y))",
+      "((w*y)*(y*(((w*z)*y)*w)))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 5
+  },
+  {
+    "id": 45,
+    "split": "extension76",
+    "pair_id": 18,
+    "rule": "AC",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(((y*x)*((x*y)*x))*(w*w))",
+    "rhs": "((((y*(x*z))*w)*w)*(x*y))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 1,
+      "x": 1,
+      "y": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 46,
+    "split": "extension76",
+    "pair_id": 44,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((x*w)*(w*((z*y)*w)))",
+    "rhs": "((x*w)*(w*(((z*y)*(z*y))*w)))",
+    "reference": "P",
+    "steps": [
+      "((x*w)*(w*((z*y)*w)))",
+      "((x*w)*(w*(((z*y)*(z*y))*w)))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 1
+  },
+  {
+    "id": 47,
+    "split": "extension76",
+    "pair_id": 17,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((z*(y*(y*(x*x))))*(w*(x*w)))",
+    "rhs": "(((x*(x*(y*y)))*w)*(w*(x*z)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 48,
+    "split": "extension76",
+    "pair_id": 47,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "(((x*w)*(y*z))*(((x*x)*z)*z))",
+    "rhs": "(z*(z*(y*(x*(x*(w*(z*x)))))))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 49,
+    "split": "extension76",
+    "pair_id": 14,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((((x*x)*x)*(x*z))*(w*x))",
+    "rhs": "((((x*x)*w)*(x*z))*(x*x))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 50,
+    "split": "extension76",
+    "pair_id": 46,
+    "rule": "AC",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((((z*w)*y)*y)*(w*(w*y)))",
+    "rhs": "((w*y)*(y*(((x*z)*y)*w)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 1,
+      "x": 0,
+      "y": 1,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 51,
+    "split": "extension76",
+    "pair_id": 31,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((w*w)*((y*z)*(y*(x*x))))",
+    "rhs": "(((x*(z*w))*(w*x))*((w*w)*(w*(y*y))))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 1,
+      "y": 0,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 52,
+    "split": "extension76",
+    "pair_id": 28,
+    "rule": "CI",
+    "laws": [
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(w*(z*(((y*x)*x)*(x*x))))",
+    "rhs": "((w*w)*((z*z)*(((x*y)*((x*x)*x))*(x*x))))",
+    "reference": "P",
+    "steps": [
+      "(w*(z*(((y*x)*x)*(x*x))))",
+      "(w*(z*(((y*x)*(x*x))*(x*x))))",
+      "(w*((z*z)*(((y*x)*(x*x))*(x*x))))",
+      "((w*w)*((z*z)*(((y*x)*(x*x))*(x*x))))",
+      "((w*w)*((z*z)*(((y*x)*((x*x)*x))*(x*x))))",
+      "((w*w)*((z*z)*(((x*y)*((x*x)*x))*(x*x))))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 5
+  },
+  {
+    "id": 53,
+    "split": "extension76",
+    "pair_id": 32,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "((y*y)*(((w*z)*(y*y))*(w*z)))",
+    "rhs": "(w*((y*y)*(((y*w)*(y*y))*(z*z))))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "y": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 54,
+    "split": "extension76",
+    "pair_id": 25,
+    "rule": "ACI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "((x*((w*z)*(y*y)))*x)",
+    "rhs": "(x*((x*(w*z))*((((y*y)*(y*y))*(y*y))*y)))",
+    "reference": "P",
+    "steps": [
+      "((x*((w*z)*(y*y)))*x)",
+      "((x*((w*z)*((y*y)*y)))*x)",
+      "((x*((w*z)*(((y*y)*(y*y))*y)))*x)",
+      "((x*((w*z)*((((y*y)*(y*y))*(y*y))*y)))*x)",
+      "(x*(x*((w*z)*((((y*y)*(y*y))*(y*y))*y))))",
+      "(x*((x*(w*z))*((((y*y)*(y*y))*(y*y))*y)))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 5
+  },
+  {
+    "id": 55,
+    "split": "extension76",
+    "pair_id": 42,
+    "rule": "ACI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(((((w*w)*y)*w)*w)*x)",
+    "rhs": "((x*((((w*w)*y)*w)*w))*(w*(((w*w)*y)*w)))",
+    "reference": "P",
+    "steps": [
+      "(((((w*w)*y)*w)*w)*x)",
+      "((((((w*w)*y)*w)*w)*((((w*w)*y)*w)*w))*x)",
+      "(x*(((((w*w)*y)*w)*w)*((((w*w)*y)*w)*w)))",
+      "(x*(((((w*w)*y)*w)*w)*(w*(((w*w)*y)*w))))",
+      "((x*((((w*w)*y)*w)*w))*(w*(((w*w)*y)*w)))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 4
+  },
+  {
+    "id": 56,
+    "split": "extension76",
+    "pair_id": 28,
+    "rule": "CI",
+    "laws": [
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(w*(z*(((y*x)*x)*(x*x))))",
+    "rhs": "((w*w)*((z*z)*(((x*z)*((x*x)*x))*(x*x))))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 1,
+      "x": 1,
+      "y": 0,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 57,
+    "split": "extension76",
+    "pair_id": 41,
+    "rule": "CI",
+    "laws": [
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(((w*w)*((y*(z*x))*(x*y)))*x)",
+    "rhs": "((((y*(z*(x*x)))*((x*(x*x))*(y*y)))*w)*x)",
+    "reference": "P",
+    "steps": [
+      "(((w*w)*((y*(z*x))*(x*y)))*x)",
+      "(((w*w)*((y*(z*(x*x)))*(x*y)))*x)",
+      "(((w*w)*((y*(z*(x*x)))*(x*(y*y))))*x)",
+      "(((w*w)*((y*(z*(x*x)))*((x*x)*(y*y))))*x)",
+      "((((y*(z*(x*x)))*((x*x)*(y*y)))*(w*w))*x)",
+      "((((y*(z*(x*x)))*((x*x)*(y*y)))*w)*x)",
+      "((((y*(z*(x*x)))*((x*(x*x))*(y*y)))*w)*x)"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 6
+  },
+  {
+    "id": 58,
+    "split": "extension76",
+    "pair_id": 48,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "(x*(z*(y*((z*w)*z))))",
+    "rhs": "((x*z)*((y*y)*(((z*z)*((z*w)*(z*w)))*z)))",
+    "reference": "P",
+    "steps": [
+      "(x*(z*(y*((z*w)*z))))",
+      "(x*(z*(y*(((z*z)*w)*z))))",
+      "((x*z)*(y*(((z*z)*w)*z)))",
+      "((x*z)*(y*((z*(z*w))*z)))",
+      "((x*z)*((y*y)*((z*(z*w))*z)))",
+      "((x*z)*((y*y)*(((z*z)*(z*w))*z)))",
+      "((x*z)*((y*y)*(((z*z)*((z*w)*(z*w)))*z)))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 6
+  },
+  {
+    "id": 59,
+    "split": "extension76",
+    "pair_id": 42,
+    "rule": "ACI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(((((w*w)*y)*w)*w)*x)",
+    "rhs": "((x*((((w*w)*y)*w)*w))*(w*(((w*w)*y)*z)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 1,
+      "x": 1,
+      "y": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 60,
+    "split": "extension76",
+    "pair_id": 27,
+    "rule": "CI",
+    "laws": [
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "((w*x)*(((y*z)*y)*w))",
+    "rhs": "(((w*x)*(w*x))*((((y*y)*z)*y)*w))",
+    "reference": "P",
+    "steps": [
+      "((w*x)*(((y*z)*y)*w))",
+      "((w*x)*((((y*y)*z)*y)*w))",
+      "(((w*x)*(w*x))*((((y*y)*z)*y)*w))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 2
+  },
+  {
+    "id": 61,
+    "split": "extension76",
+    "pair_id": 14,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((((x*x)*x)*(x*z))*(w*x))",
+    "rhs": "((((x*x)*x)*(z*x))*(x*w))",
+    "reference": "P",
+    "steps": [
+      "((((x*x)*x)*(x*z))*(w*x))",
+      "((((x*x)*x)*(z*x))*(w*x))",
+      "((((x*x)*x)*(z*x))*(x*w))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 2
+  },
+  {
+    "id": 62,
+    "split": "extension76",
+    "pair_id": 43,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "(x*((((w*((w*y)*w))*z)*z)*x))",
+    "rhs": "(y*((((x*((y*(z*(w*y)))*w))*x)*w)*z))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 63,
+    "split": "extension76",
+    "pair_id": 26,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "(((w*y)*z)*((x*(w*w))*(z*y)))",
+    "rhs": "((((y*x)*z)*y)*(y*((w*w)*z)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 64,
+    "split": "extension76",
+    "pair_id": 45,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((x*((w*y)*(z*z)))*(z*y))",
+    "rhs": "((x*((((w*w)*w)*y)*(z*(z*(z*z)))))*(z*y))",
+    "reference": "P",
+    "steps": [
+      "((x*((w*y)*(z*z)))*(z*y))",
+      "((x*((w*y)*(z*(z*z))))*(z*y))",
+      "((x*((w*y)*(z*(z*(z*z)))))*(z*y))",
+      "((x*(((w*w)*y)*(z*(z*(z*z)))))*(z*y))",
+      "((x*((((w*w)*w)*y)*(z*(z*(z*z)))))*(z*y))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 4
+  },
+  {
+    "id": 65,
+    "split": "extension76",
+    "pair_id": 25,
+    "rule": "ACI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "((x*((w*z)*(y*y)))*x)",
+    "rhs": "(x*((x*(w*y))*((((y*y)*(y*y))*(y*y))*y)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 1,
+      "x": 1,
+      "y": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 66,
+    "split": "extension76",
+    "pair_id": 40,
+    "rule": "CI",
+    "laws": [
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "((y*x)*(((z*y)*((x*y)*z))*x))",
+    "rhs": "((x*(y*y))*(((z*(y*y))*((x*(y*y))*z))*x))",
+    "reference": "P",
+    "steps": [
+      "((y*x)*(((z*y)*((x*y)*z))*x))",
+      "((y*x)*(((z*y)*((x*(y*y))*z))*x))",
+      "((y*x)*(((z*(y*y))*((x*(y*y))*z))*x))",
+      "(((y*y)*x)*(((z*(y*y))*((x*(y*y))*z))*x))",
+      "((x*(y*y))*(((z*(y*y))*((x*(y*y))*z))*x))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 4
+  },
+  {
+    "id": 67,
+    "split": "extension76",
+    "pair_id": 29,
+    "rule": "AC",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(((z*z)*(x*w))*(x*w))",
+    "rhs": "((w*x)*(z*(x*(w*x))))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 68,
+    "split": "extension76",
+    "pair_id": 13,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "((x*(z*w))*((z*x)*(x*(x*z))))",
+    "rhs": "(((x*z)*((w*(z*x))*(x*x)))*z)",
+    "reference": "P",
+    "steps": [
+      "((x*(z*w))*((z*x)*(x*(x*z))))",
+      "((x*(z*w))*((z*x)*((x*x)*z)))",
+      "(((x*(z*w))*(z*x))*((x*x)*z))",
+      "((((x*z)*w)*(z*x))*((x*x)*z))",
+      "(((((x*z)*w)*(z*x))*(x*x))*z)",
+      "((((x*z)*(w*(z*x)))*(x*x))*z)",
+      "(((x*z)*((w*(z*x))*(x*x)))*z)"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 6
+  },
+  {
+    "id": 69,
+    "split": "extension76",
+    "pair_id": 34,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((y*((y*y)*x))*(w*((y*y)*w)))",
+    "rhs": "((y*((((y*y)*y)*y)*(x*x)))*((w*w)*(y*w)))",
+    "reference": "P",
+    "steps": [
+      "((y*((y*y)*x))*(w*((y*y)*w)))",
+      "((y*((y*y)*(x*x)))*(w*((y*y)*w)))",
+      "((y*(((y*y)*y)*(x*x)))*(w*((y*y)*w)))",
+      "((y*(((y*y)*y)*(x*x)))*((w*w)*((y*y)*w)))",
+      "((y*(((y*y)*y)*(x*x)))*((w*w)*(y*w)))",
+      "((y*((((y*y)*y)*y)*(x*x)))*((w*w)*(y*w)))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 5
+  },
+  {
+    "id": 70,
+    "split": "extension76",
+    "pair_id": 39,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "(((w*x)*(y*w))*((w*y)*y))",
+    "rhs": "(w*(x*(((y*w)*w)*(y*y))))",
+    "reference": "P",
+    "steps": [
+      "(((w*x)*(y*w))*((w*y)*y))",
+      "(((w*x)*(y*w))*(w*(y*y)))",
+      "((w*x)*((y*w)*(w*(y*y))))",
+      "((w*x)*(((y*w)*w)*(y*y)))",
+      "(w*(x*(((y*w)*w)*(y*y))))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 4
+  },
+  {
+    "id": 71,
+    "split": "extension76",
+    "pair_id": 27,
+    "rule": "CI",
+    "laws": [
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "((w*x)*(((y*z)*y)*w))",
+    "rhs": "(((w*x)*(w*x))*((((y*y)*x)*y)*w))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 1,
+      "x": 1,
+      "y": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 72,
+    "split": "extension76",
+    "pair_id": 16,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "(y*(((z*x)*x)*(w*z)))",
+    "rhs": "(((y*((w*z)*x))*z)*x)",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 73,
+    "split": "extension76",
+    "pair_id": 49,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(((x*(z*x))*x)*((y*z)*x))",
+    "rhs": "(((z*y)*x)*(((x*z)*x)*x))",
+    "reference": "P",
+    "steps": [
+      "(((x*(z*x))*x)*((y*z)*x))",
+      "(((x*(x*z))*x)*((y*z)*x))",
+      "((((x*z)*x)*x)*((y*z)*x))",
+      "(((y*z)*x)*(((x*z)*x)*x))",
+      "(((z*y)*x)*(((x*z)*x)*x))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 4
+  },
+  {
+    "id": 74,
+    "split": "extension76",
+    "pair_id": 29,
+    "rule": "AC",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(((z*z)*(x*w))*(x*w))",
+    "rhs": "((w*x)*(z*(z*(w*x))))",
+    "reference": "P",
+    "steps": [
+      "(((z*z)*(x*w))*(x*w))",
+      "(((z*z)*(w*x))*(x*w))",
+      "((x*w)*((z*z)*(w*x)))",
+      "((w*x)*((z*z)*(w*x)))",
+      "((w*x)*(z*(z*(w*x))))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 4
+  },
+  {
+    "id": 75,
+    "split": "extension76",
+    "pair_id": 38,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((w*x)*(w*(x*(w*y))))",
+    "rhs": "((((x*y)*w)*x)*(w*w))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "witness": {
+      "w": 1,
+      "x": 0,
+      "y": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 76,
+    "split": "extension76",
+    "pair_id": 21,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(w*(x*((w*z)*(w*(x*z)))))",
+    "rhs": "(((((w*z)*z)*(w*w))*x)*x)",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 77,
+    "split": "extension76",
+    "pair_id": 35,
+    "rule": "AC",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(z*((w*(z*x))*(y*x)))",
+    "rhs": "((z*((z*x)*(y*x)))*z)",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 78,
+    "split": "extension76",
+    "pair_id": 31,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((w*w)*((y*z)*(y*(x*x))))",
+    "rhs": "(((w*(w*w))*(w*w))*((y*z)*(y*(x*x))))",
+    "reference": "P",
+    "steps": [
+      "((w*w)*((y*z)*(y*(x*x))))",
+      "(((w*w)*(w*w))*((y*z)*(y*(x*x))))",
+      "(((w*(w*w))*(w*w))*((y*z)*(y*(x*x))))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 2
+  },
+  {
+    "id": 79,
+    "split": "extension76",
+    "pair_id": 37,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "(w*(z*((z*(y*w))*y)))",
+    "rhs": "(w*(y*(((((z*z)*y)*y)*w)*((z*(y*z))*w))))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "y": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 80,
+    "split": "extension76",
+    "pair_id": 48,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "(x*(z*(y*((z*w)*z))))",
+    "rhs": "((z*y)*((w*y)*(((z*z)*((z*x)*(w*z)))*z)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 81,
+    "split": "extension76",
+    "pair_id": 20,
+    "rule": "ACI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "((x*z)*(((z*x)*x)*(y*w)))",
+    "rhs": "((x*z)*(((z*(x*x))*((z*z)*(x*x)))*(y*y)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 82,
+    "split": "extension76",
+    "pair_id": 13,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "((x*(z*w))*((z*x)*(x*(x*z))))",
+    "rhs": "(((z*x)*((w*(x*z))*(x*z)))*x)",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 83,
+    "split": "extension76",
+    "pair_id": 26,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "(((w*y)*z)*((x*(w*w))*(z*y)))",
+    "rhs": "((((w*y)*y)*z)*(x*((w*z)*y)))",
+    "reference": "P",
+    "steps": [
+      "(((w*y)*z)*((x*(w*w))*(z*y)))",
+      "(((w*(y*y))*z)*((x*(w*w))*(z*y)))",
+      "(((w*(y*y))*z)*((x*w)*(z*y)))",
+      "((((w*y)*y)*z)*((x*w)*(z*y)))",
+      "((((w*y)*y)*z)*(x*(w*(z*y))))",
+      "((((w*y)*y)*z)*(x*((w*z)*y)))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 5
+  },
+  {
+    "id": 84,
+    "split": "extension76",
+    "pair_id": 45,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((x*((w*y)*(z*z)))*(z*y))",
+    "rhs": "((y*((((w*y)*z)*z)*(z*(z*(w*x)))))*(z*w))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 85,
+    "split": "extension76",
+    "pair_id": 36,
+    "rule": "CI",
+    "laws": [
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(((y*(z*w))*w)*(z*z))",
+    "rhs": "((((z*x)*((y*y)*(y*y)))*w)*(z*z))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 1,
+      "x": 0,
+      "y": 1,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 86,
+    "split": "extension76",
+    "pair_id": 15,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((x*(y*x))*(y*(z*(w*(z*w)))))",
+    "rhs": "(((y*x)*x)*(((w*(z*w))*z)*y))",
+    "reference": "P",
+    "steps": [
+      "((x*(y*x))*(y*(z*(w*(z*w)))))",
+      "((x*(y*x))*((z*(w*(z*w)))*y))",
+      "((x*(y*x))*(((w*(z*w))*z)*y))",
+      "(((y*x)*x)*(((w*(z*w))*z)*y))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 3
+  },
+  {
+    "id": 87,
+    "split": "extension76",
+    "pair_id": 23,
+    "rule": "ACI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(x*((w*z)*(z*(w*x))))",
+    "rhs": "((x*x)*(((w*z)*z)*(w*x)))",
+    "reference": "P",
+    "steps": [
+      "(x*((w*z)*(z*(w*x))))",
+      "((x*x)*((w*z)*(z*(w*x))))",
+      "((x*x)*(((w*z)*z)*(w*x)))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 2
+  },
+  {
+    "id": 88,
+    "split": "extension76",
+    "pair_id": 19,
+    "rule": "AC",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(((y*(x*(w*w)))*x)*(y*z))",
+    "rhs": "((y*z)*(((w*w)*(y*x))*x))",
+    "reference": "P",
+    "steps": [
+      "(((y*(x*(w*w)))*x)*(y*z))",
+      "((((y*x)*(w*w))*x)*(y*z))",
+      "((((w*w)*(y*x))*x)*(y*z))",
+      "((y*z)*(((w*w)*(y*x))*x))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 3
+  },
+  {
+    "id": 89,
+    "split": "extension76",
+    "pair_id": 43,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "(x*((((w*((w*y)*w))*z)*z)*x))",
+    "rhs": "(x*((((w*((w*(y*(y*y)))*w))*z)*z)*x))",
+    "reference": "P",
+    "steps": [
+      "(x*((((w*((w*y)*w))*z)*z)*x))",
+      "(x*((((w*((w*(y*y))*w))*z)*z)*x))",
+      "(x*((((w*((w*(y*(y*y)))*w))*z)*z)*x))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 2
+  },
+  {
+    "id": 90,
+    "split": "extension76",
+    "pair_id": 32,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "((y*y)*(((w*z)*(y*y))*(w*z)))",
+    "rhs": "(y*((w*z)*(((y*y)*(y*y))*(w*z))))",
+    "reference": "P",
+    "steps": [
+      "((y*y)*(((w*z)*(y*y))*(w*z)))",
+      "(y*(((w*z)*(y*y))*(w*z)))",
+      "(y*(((w*z)*((y*y)*(y*y)))*(w*z)))",
+      "(y*((w*z)*(((y*y)*(y*y))*(w*z))))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 3
+  },
+  {
+    "id": 91,
+    "split": "extension76",
+    "pair_id": 39,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "(((w*x)*(y*w))*((w*y)*y))",
+    "rhs": "(y*(w*(((w*y)*x)*(w*y))))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 92,
+    "split": "extension76",
+    "pair_id": 21,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(w*(x*((w*z)*(w*(x*z)))))",
+    "rhs": "(((((z*x)*w)*(z*w))*x)*w)",
+    "reference": "P",
+    "steps": [
+      "(w*(x*((w*z)*(w*(x*z)))))",
+      "(w*(x*((w*(x*z))*(w*z))))",
+      "(w*(x*((w*(x*z))*(z*w))))",
+      "((x*((w*(x*z))*(z*w)))*w)",
+      "((((w*(x*z))*(z*w))*x)*w)",
+      "((((w*(z*x))*(z*w))*x)*w)",
+      "(((((z*x)*w)*(z*w))*x)*w)"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 6
+  },
+  {
+    "id": 93,
+    "split": "extension76",
+    "pair_id": 49,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(((x*(z*x))*x)*((y*z)*x))",
+    "rhs": "(((y*x)*x)*(((z*x)*x)*z))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "witness": {
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 94,
+    "split": "extension76",
+    "pair_id": 22,
+    "rule": "ACI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(((y*z)*z)*((x*y)*z))",
+    "rhs": "(((y*z)*z)*((((x*(x*(y*y)))*z)*x)*(y*z)))",
+    "reference": "P",
+    "steps": [
+      "(((y*z)*z)*((x*y)*z))",
+      "(((y*z)*z)*(((x*y)*z)*((x*y)*z)))",
+      "(((y*z)*z)*(((x*(y*y))*z)*((x*y)*z)))",
+      "(((y*z)*z)*(((x*(y*y))*z)*(x*(y*z))))",
+      "(((y*z)*z)*((((x*(y*y))*z)*x)*(y*z)))",
+      "(((y*z)*z)*(((((x*x)*(y*y))*z)*x)*(y*z)))",
+      "(((y*z)*z)*((((x*(x*(y*y)))*z)*x)*(y*z)))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 6
+  },
+  {
+    "id": 95,
+    "split": "extension76",
+    "pair_id": 33,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "((y*((x*w)*w))*((y*x)*x))",
+    "rhs": "(y*(x*((w*w)*((y*x)*x))))",
+    "reference": "P",
+    "steps": [
+      "((y*((x*w)*w))*((y*x)*x))",
+      "((y*(x*(w*w)))*((y*x)*x))",
+      "(y*((x*(w*w))*((y*x)*x)))",
+      "(y*(x*((w*w)*((y*x)*x))))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 3
+  },
+  {
+    "id": 96,
+    "split": "extension76",
+    "pair_id": 37,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "(w*(z*((z*(y*w))*y)))",
+    "rhs": "(w*(z*(((((z*y)*w)*y)*z)*((z*(y*w))*y))))",
+    "reference": "P",
+    "steps": [
+      "(w*(z*((z*(y*w))*y)))",
+      "(w*((z*((z*(y*w))*y))*(z*((z*(y*w))*y))))",
+      "(w*((z*(((z*y)*w)*y))*(z*((z*(y*w))*y))))",
+      "(w*(z*((((z*y)*w)*y)*(z*((z*(y*w))*y)))))",
+      "(w*(z*(((((z*y)*w)*y)*z)*((z*(y*w))*y))))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 4
+  },
+  {
+    "id": 97,
+    "split": "extension76",
+    "pair_id": 30,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "(((x*(z*(z*w)))*z)*z)",
+    "rhs": "((x*((z*(z*w))*z))*z)",
+    "reference": "P",
+    "steps": [
+      "(((x*(z*(z*w)))*z)*z)",
+      "((x*((z*(z*w))*z))*z)"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 1
+  },
+  {
+    "id": 98,
+    "split": "extension76",
+    "pair_id": 15,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((x*(y*x))*(y*(z*(w*(z*w)))))",
+    "rhs": "(((y*w)*y)*(((w*(z*z))*x)*x))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  },
+  {
+    "id": 99,
+    "split": "extension76",
+    "pair_id": 18,
+    "rule": "AC",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(((y*x)*((x*y)*x))*(w*w))",
+    "rhs": "((((y*(x*x))*w)*w)*(x*y))",
+    "reference": "P",
+    "steps": [
+      "(((y*x)*((x*y)*x))*(w*w))",
+      "((y*x)*(((x*y)*x)*(w*w)))",
+      "((y*x)*(((y*x)*x)*(w*w)))",
+      "((y*x)*((y*(x*x))*(w*w)))",
+      "(((y*(x*x))*(w*w))*(y*x))",
+      "((((y*(x*x))*w)*w)*(y*x))",
+      "((((y*(x*x))*w)*w)*(x*y))"
+    ],
+    "table": null,
+    "witness": null,
+    "proof_distance": 6
+  },
+  {
+    "id": 100,
+    "split": "extension76",
+    "pair_id": 41,
+    "rule": "CI",
+    "laws": [
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(((w*w)*((y*(z*x))*(x*y)))*x)",
+    "rhs": "((((y*(w*(x*x)))*((x*(x*x))*(y*y)))*w)*x)",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 1,
+      "x": 1,
+      "y": 1,
+      "z": 0
+    },
+    "proof_distance": null
+  }
+]
