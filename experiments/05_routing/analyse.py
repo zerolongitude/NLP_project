@@ -1,4 +1,4 @@
-"""Paired policy replays and figures. Run through reproduce.py --rebuild."""
+"""Paired policy replays and figures. Run through python reproduce.py routing --rebuild."""
 
 import csv
 from collections import Counter, defaultdict
@@ -406,3 +406,18 @@ def build(c, base, new, out, figures):
     for plot in [ax, bx]:
         plot.tick_params(length=0, pad=7)
     export(fig, "06_proof_and_routing")
+
+
+if __name__ == "__main__":
+    from pathlib import Path
+    import sys
+
+    # Only the temporary runner layout has the file hashes used during collection.
+    work = Path(sys.argv[1]).resolve()
+    root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(work))
+    import cross
+
+    original, settings = cross.prepare()
+    new = cross.load(original, settings)
+    build(cross, original, new, root / "results/05_routing", root / "paper/figures")

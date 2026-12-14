@@ -1,0 +1,5 @@
+prefix_cap,valid,valid_pct,truncated,finished_invalid,P_valid,D_valid,total_output,mean_output,additional_valid,additional_output,newly_valid_ids
+4096,0,0.0,36,0,0,0,147456,4096.0,,,
+8192,7,19.44,25,4,3,4,274845,7634.58,7,127389,40 41 49 56 84 87 100
+16384,11,30.56,3,22,6,5,371747,10326.31,4,96902,38 45 60 86
+32768,11,30.56,0,25,6,5,378603,10516.75,0,6856,

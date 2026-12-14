@@ -1,5 +1,5 @@
 @echo off
 pushd "%~dp0"
-python -B pilot.py
+python -B experiments\01_pilot\pilot.py
 if errorlevel 1 pause
 popd

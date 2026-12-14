@@ -1,5 +1,9 @@
-# Local AutoDL export; the published snapshot is tracked under runs/.
+# Keep downloads and fresh runs separate from the tracked snapshots.
 /NLP-experiment-results/
+/local/
+/*.zip
+/experiments/*/output*/
+/experiments/*/results/
 /experiment-*/
 
 __pycache__/
@@ -9,7 +13,7 @@ __pycache__/
 .env.*
 attempts.jsonl
 logs/
-runs/
+/runs/
 models/
 *.safetensors
 *.gguf

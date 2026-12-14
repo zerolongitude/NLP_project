@@ -1,15 +1,25 @@
-# Equational reasoning dataset
+# Dataset · 100 identities in 50 matched pairs
 
-[JSON](dataset.json) · [CSV](dataset.csv) · [Experiment results](../results/thinking_items_24.csv)
+[Project](../README.md) · [Manual pilot](../experiments/01_pilot/README.md) · [Extension study](../experiments/03_followup/README.md)
 
-The dataset contains **24 identities in 12 pairs**. Each pair shares its laws and left-hand side. One right-hand side gives a provable identity; the other admits a two-element counterexample. The IDs match the recorded runs. Problems 5, 9, 12, and 15 were used for development. The remaining 20 include related templates, so they are not an independent benchmark.
+| Split | IDs | True | False | Files | Verify from the repository root |
+| --- | --- | ---: | ---: | --- | --- |
+| Original | 1–24 | 12 | 12 | [JSON](dataset.json) · [CSV](dataset.csv) | `python reproduce.py pilot` |
+| Extension | 25–100 | 38 | 38 | [JSON](extension76.json) · [CSV](extension76.csv) | `python reproduce.py followup` |
 
-| Rule | Assumptions | Provable | Disprovable |
+The IDs are unique across both files. Join on `id` and keep both members of a `pair_id` together when resampling. Each pair has the same assumptions and left side, one valid identity and one falsifiable identity. Q5, Q12, Q9 and Q15 are the four development items within the original set.
+
+| Rule | Laws | Original pairs | New pairs |
 | --- | --- | ---: | ---: |
-| C | Commutativity | 4 | 4 |
-| A | Associativity | 4 | 4 |
-| I | Idempotence | 2 | 2 |
-| AI | Associativity and idempotence | 2 | 2 |
+| C | Commutativity | 4 | 6 |
+| A | Associativity | 4 | 6 |
+| I | Idempotence | 2 | 5 |
+| AI | Associativity and idempotence | 2 | 5 |
+| AC | Associativity and commutativity | 0 | 6 |
+| CI | Commutativity and idempotence | 0 | 5 |
+| ACI | All three | 0 | 5 |
+
+The [original exporter](../experiments/01_pilot/export_dataset.py) derives its records from the [verifier](../experiments/01_pilot/pilot.py). The [extension generator](../experiments/03_followup/extension.py) adds larger expressions and three new law combinations. Its pairs also share the right-hand tree shape. Each false item has a verified witness from the 16 binary operation tables over two elements. Other tables can be valid.
 
 ## Reading a record
 
@@ -18,7 +28,7 @@ Both formats have one record per problem. JSON stores arrays and objects directl
 | Field | Meaning |
 | --- | --- |
 | `id` | One-based problem number. Join with the results on this field. |
-| `split` | `pilot4` or `remaining20`, matching the Thinking runs. |
+| `split` | `pilot4`, `remaining20` or `extension76`. |
 | `pair_id` | One-based position of the source pair before shuffling. |
 | `rule`, `laws` | Rule code and the universally quantified equations it represents. |
 | `lhs`, `rhs` | Left and right sides of the proposed identity. |
@@ -27,10 +37,6 @@ Both formats have one record per problem. JSON stores arrays and objects directl
 | `table` | For D, a binary operation on {0, 1}. Entry `table[i][j]` is the value of `i*j`. |
 | `witness` | For D, an assignment that gives the two sides different values. |
 
-When generating a model prompt, use only `laws`, `lhs`, and `rhs`, plus the task instructions. The remaining fields are metadata and answer keys. The [manual pilot log](pilot_stages_1_2.jsonl) contains model responses, separate from these reference solutions.
+When generating a model prompt, use only `laws`, `lhs`, and `rhs`, plus the task instructions. The remaining fields are metadata and answer keys. The [manual pilot log](../runs/01_pilot/manual.jsonl) contains model responses, separate from these reference solutions.
 
-## Reproduce the export
-
-From the repository root, run `python export_dataset.py --check` to verify both files without changing them. Run `python export_dataset.py` to regenerate them. Python 3.10+ is sufficient.
-
-[The exporter](../export_dataset.py) reads the ordered problems and proofs from [pilot.py](../pilot.py). For each false identity, it enumerates the 16 binary tables in lexicographic order, keeps the first one accepted by the verifier, and records the first falsifying assignment in alphabetical variable order. Other answers can be valid. The recorded runs identify the original verifier by its file hash.
+The extension adds `proof_distance` for true identities. It is the shortest number of legal rewrites. The generator validates a reference path and excludes shorter paths by bidirectional search.

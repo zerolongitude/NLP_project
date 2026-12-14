@@ -1,0 +1,37 @@
+item,action,rule,min_steps,seed,output,old_8192,new_4096,new_8192,new_16384,new_32768,first_valid_cap,feedback
+27,P,CI,3,1929,7861,length,length,endpoints,endpoints,endpoints,,证明的起点或终点与题目不符。
+30,P,A,5,1938,19043,length,length,length,length,format,,无法解析 JSON，请保留模型原始回答。
+35,P,A,2,1953,12438,length,length,length,format,format,,请用 x、y、z、w 和带完整括号的二元运算，例如 (x*y)
+38,P,I,3,1962,8702,length,length,length,valid,valid,16384,证明通过，共 3 步。
+40,P,C,1,1968,6426,length,length,valid,valid,valid,8192,证明通过，共 1 步。
+41,P,AC,1,1971,4603,length,length,valid,valid,valid,8192,证明通过，共 1 步。
+42,P,ACI,3,1974,14611,length,length,length,rewrite,rewrite,,第 1 步不能用一条已知等式完成。
+44,P,AC,5,1980,9674,length,length,length,unknown,unknown,,模型未给出证据，记为未解决。
+45,D,AC,,1984,10981,length,length,length,valid,valid,16384,"反例通过。使左右不等的赋值为 {'w': 0, 'x': 0, 'y': 0, 'z': 1}。"
+49,D,C,,1996,7130,length,length,valid,valid,valid,8192,"反例通过。使左右不等的赋值为 {'w': 0, 'x': 1, 'z': 1}。"
+52,P,CI,5,2004,13490,length,length,length,format,format,,表达式末尾有多余内容
+54,P,ACI,5,2010,10143,length,length,length,format,format,,表达式末尾有多余内容
+55,P,ACI,4,2013,10336,length,length,length,format,format,,请用 x、y、z、w 和带完整括号的二元运算，例如 (x*y)
+56,D,CI,,2017,5347,length,length,valid,valid,valid,8192,"反例通过。使左右不等的赋值为 {'w': 0, 'x': 0, 'y': 1, 'z': 0}。"
+57,P,CI,6,2019,7945,length,length,endpoints,endpoints,endpoints,,证明的起点或终点与题目不符。
+58,P,AI,6,2022,12013,length,length,length,format,format,,表达式末尾有多余内容
+60,P,CI,2,2028,12736,length,length,length,valid,valid,16384,证明通过，共 2 步。
+62,D,AI,,2035,8629,length,length,length,target,target,,此表满足前提，但所有赋值下目标都成立。
+64,P,I,4,2040,16743,length,length,length,length,unknown,,模型未给出证据，记为未解决。
+66,P,CI,4,2046,6642,length,length,rewrite,rewrite,rewrite,,第 2 步不能用一条已知等式完成。
+69,P,I,5,2055,11821,length,length,length,unknown,unknown,,模型未给出证据，记为未解决。
+70,P,A,4,2058,9251,length,length,length,format,format,,请用 x、y、z、w 和带完整括号的二元运算，例如 (x*y)
+74,P,AC,4,2070,12487,length,length,length,rewrite,rewrite,,第 1 步不能用一条已知等式完成。
+78,P,I,2,2082,10484,length,length,length,rewrite,rewrite,,第 2 步不能用一条已知等式完成。
+80,D,AI,,2089,6737,length,length,target,target,target,,此表满足前提，但所有赋值下目标都成立。
+83,P,AI,5,2097,14023,length,length,length,rewrite,rewrite,,第 4 步不能用一条已知等式完成。
+84,D,I,,2101,5019,length,length,valid,valid,valid,8192,"反例通过。使左右不等的赋值为 {'w': 0, 'x': 0, 'y': 1, 'z': 0}。"
+86,P,C,3,2106,10581,length,length,length,valid,valid,16384,证明通过，共 3 步。
+87,P,ACI,2,2109,6585,length,length,valid,valid,valid,8192,证明通过，共 2 步。
+88,P,AC,3,2112,11532,length,length,length,unknown,unknown,,模型未给出证据，记为未解决。
+90,P,AI,3,2118,9311,length,length,length,endpoints,endpoints,,证明的起点或终点与题目不符。
+92,P,C,6,2124,13596,length,length,length,format,format,,请用 x、y、z、w 和带完整括号的二元运算，例如 (x*y)
+94,P,ACI,6,2130,13852,length,length,length,endpoints,endpoints,,证明的起点或终点与题目不符。
+96,P,AI,4,2136,11859,length,length,length,rewrite,rewrite,,第 2 步不能用一条已知等式完成。
+99,P,AC,6,2145,20222,length,length,length,length,endpoints,,证明的起点或终点与题目不符。
+100,D,CI,,2149,5750,length,length,valid,valid,valid,8192,"反例通过。使左右不等的赋值为 {'w': 0, 'x': 0, 'y': 0, 'z': 1}。"

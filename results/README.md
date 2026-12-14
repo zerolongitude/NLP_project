@@ -1,0 +1,20 @@
+# Results by experiment
+
+[Project](../README.md) · [Recorded answers](../runs/README.md) · [Figure directory](../paper/figures/)
+
+Stage 01 has a [manual verification table](../experiments/01_pilot/README.md). The model comparisons start at stage 02.
+
+| Stage | Start here | Further detail |
+| --- | --- | --- |
+| [02 · 4B baselines](02_baselines/) | [24-item policy replay](02_baselines/thinking_policy_replay_24.csv) | [Items and verdicts](02_baselines/thinking_items_24.csv) |
+| [03 · Robustness](03_followup/) | [Seed variation](03_followup/seed_summary.csv) and [feedback changes](03_followup/feedback_changes.csv) | [Scores by split and seed](03_followup/scores.csv) · [Instruct and Thinking crossover](03_followup/crossover.csv) |
+| [04 · Output budget](04_budget/) | [Within-generation comparison](04_budget/budget_summary.csv) | [Proof length](04_budget/proof_length.csv) · [Prefix records](04_budget/by_request.csv) |
+| [05 · Routing](05_routing/) | [Policies and token costs](05_routing/scores.csv) · [Branch accuracy](05_routing/branch_scores.csv) | [Paired changes](05_routing/paired_changes.csv) · [Intervals](05_routing/paired_intervals.csv) · [Exploratory model assignments](05_routing/policy_grid.csv) |
+
+## Reading the tables
+
+- Use strict scoring for the primary result. Normalized scoring checks sensitivity to notation.
+- Stage 03 uses I for 4B Instruct and T for 4B Thinking. Stage 05 uses 4B Thinking and 14B AWQ with thinking enabled.
+- A solve requires a verified proof or a verified counterexample. A correct route only measures direction choice. Branch accuracy uses eligible items, while policy coverage uses the full split.
+- The original 24 include the four development items. The pooled 100 include both the original 24 and the 76 new problems. The 36 budget requests are a selected subset of the new problems.
+- Output tokens include calls on each policy's replayed path. Different policies reuse candidates. Do not sum policy totals or nested prefix totals as actual GPU consumption.

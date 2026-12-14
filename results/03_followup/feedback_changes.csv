@@ -1,0 +1,5 @@
+grading,policy,switched,baseline,with_feedback,gained,lost,extra_input,extra_output
+strict,PD,18,18,17,[],[7],1328.0,-11258.0
+strict,DP,12,18,21,"[10, 15, 18, 22]",[14],811.0,-4757.0
+normalized,PD,15,21,20,[],[7],1042.0,-9975.0
+normalized,DP,12,21,24,"[17, 18, 22]",[],811.0,-4757.0
