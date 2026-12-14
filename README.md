@@ -4,7 +4,7 @@ When a language model has two calls to settle an equation, should it spend the f
 
 In this NLP course project, **trying a counterexample first solved 18 of 24 problems**, compared with **16 of 24** when the model chose a direction first. The counterexample-first policy used **14.4% fewer output tokens**. These results come from a small pilot with Qwen3-4B-Thinking-2507.
 
-[Item results](results/thinking_items_24.csv) · [Policy costs](results/thinking_policy_replay_24.csv) · [Scoring audit](runs/thinking-k1-t8192/notation_audit24.json)
+[Dataset](data/README.md) ([JSON](data/dataset.json) · [CSV](data/dataset.csv)) · [Item results](results/thinking_items_24.csv) · [Policy costs](results/thinking_policy_replay_24.csv) · [Scoring audit](runs/thinking-k1-t8192/notation_audit24.json)
 
 ## Reproduce the results offline
 
@@ -17,7 +17,9 @@ python notation_audit.py
 
 The first command checks the reference solutions and six invalid examples. The second regrades all three model configurations and prints scores for the four development problems, the remaining 20, and all 24. It regenerates the [audit JSON](runs/thinking-k1-t8192/notation_audit24.json).
 
-## What counts as a solution?
+## Dataset and verifier
+
+The [24 problems and reference solutions](data/README.md) use the same IDs as the run logs. Run `python export_dataset.py --check` to verify both exports against the original problem generator and verifier in [pilot.py](pilot.py).
 
 Each problem gives a binary operation, one or more laws, and a proposed identity. The 12 pairs of problems share premises within each pair. One identity in each pair has a proof; the other has a counterexample.
 

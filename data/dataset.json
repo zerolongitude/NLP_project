@@ -1,0 +1,572 @@
+[
+  {
+    "id": 1,
+    "split": "remaining20",
+    "pair_id": 1,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((x*y)*z)",
+    "rhs": "(z*(y*x))",
+    "reference": "P",
+    "steps": [
+      "((x*y)*z)",
+      "(z*(x*y))",
+      "(z*(y*x))"
+    ],
+    "table": null,
+    "witness": null
+  },
+  {
+    "id": 2,
+    "split": "remaining20",
+    "pair_id": 1,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((x*y)*z)",
+    "rhs": "(x*(y*z))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "witness": {
+      "x": 0,
+      "y": 0,
+      "z": 1
+    }
+  },
+  {
+    "id": 3,
+    "split": "remaining20",
+    "pair_id": 3,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((x*y)*(z*w))",
+    "rhs": "((y*x)*(w*z))",
+    "reference": "P",
+    "steps": [
+      "((x*y)*(z*w))",
+      "((y*x)*(z*w))",
+      "((y*x)*(w*z))"
+    ],
+    "table": null,
+    "witness": null
+  },
+  {
+    "id": 4,
+    "split": "remaining20",
+    "pair_id": 2,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(x*(y*z))",
+    "rhs": "((z*y)*x)",
+    "reference": "P",
+    "steps": [
+      "(x*(y*z))",
+      "((y*z)*x)",
+      "((z*y)*x)"
+    ],
+    "table": null,
+    "witness": null
+  },
+  {
+    "id": 5,
+    "split": "pilot4",
+    "pair_id": 7,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "((x*(y*z))*w)",
+    "rhs": "(x*(y*(z*w)))",
+    "reference": "P",
+    "steps": [
+      "((x*(y*z))*w)",
+      "(x*((y*z)*w))",
+      "(x*(y*(z*w)))"
+    ],
+    "table": null,
+    "witness": null
+  },
+  {
+    "id": 6,
+    "split": "remaining20",
+    "pair_id": 8,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "(x*(y*(z*x)))",
+    "rhs": "(((z*y)*x)*x)",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "x": 0,
+      "y": 0,
+      "z": 1
+    }
+  },
+  {
+    "id": 7,
+    "split": "remaining20",
+    "pair_id": 6,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "(((x*y)*z)*w)",
+    "rhs": "(x*(y*(w*z)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 0,
+      "z": 1
+    }
+  },
+  {
+    "id": 8,
+    "split": "remaining20",
+    "pair_id": 3,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "((x*y)*(z*w))",
+    "rhs": "((x*z)*(y*w))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 1,
+      "y": 0,
+      "z": 1
+    }
+  },
+  {
+    "id": 9,
+    "split": "pilot4",
+    "pair_id": 7,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "((x*(y*z))*w)",
+    "rhs": "(z*(y*(x*w)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 0,
+      "z": 1
+    }
+  },
+  {
+    "id": 10,
+    "split": "remaining20",
+    "pair_id": 8,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "(x*(y*(z*x)))",
+    "rhs": "(((x*y)*z)*x)",
+    "reference": "P",
+    "steps": [
+      "(x*(y*(z*x)))",
+      "((x*y)*(z*x))",
+      "(((x*y)*z)*x)"
+    ],
+    "table": null,
+    "witness": null
+  },
+  {
+    "id": 11,
+    "split": "remaining20",
+    "pair_id": 12,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "(x*((y*z)*z))",
+    "rhs": "((x*z)*y)",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "x": 0,
+      "y": 0,
+      "z": 1
+    }
+  },
+  {
+    "id": 12,
+    "split": "pilot4",
+    "pair_id": 10,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((x*y)*(x*y))",
+    "rhs": "((y*y)*x)",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "x": 0,
+      "y": 1
+    }
+  },
+  {
+    "id": 13,
+    "split": "remaining20",
+    "pair_id": 11,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "(((x*x)*y)*z)",
+    "rhs": "(y*(x*z))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "x": 0,
+      "y": 1,
+      "z": 0
+    }
+  },
+  {
+    "id": 14,
+    "split": "remaining20",
+    "pair_id": 5,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "((x*y)*z)",
+    "rhs": "(x*(y*z))",
+    "reference": "P",
+    "steps": [
+      "((x*y)*z)",
+      "(x*(y*z))"
+    ],
+    "table": null,
+    "witness": null
+  },
+  {
+    "id": 15,
+    "split": "pilot4",
+    "pair_id": 10,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((x*y)*(x*y))",
+    "rhs": "((x*x)*y)",
+    "reference": "P",
+    "steps": [
+      "((x*y)*(x*y))",
+      "(x*y)",
+      "((x*x)*y)"
+    ],
+    "table": null,
+    "witness": null
+  },
+  {
+    "id": 16,
+    "split": "remaining20",
+    "pair_id": 4,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(((x*y)*z)*w)",
+    "rhs": "(w*(y*(x*z)))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 0,
+      "z": 1
+    }
+  },
+  {
+    "id": 17,
+    "split": "remaining20",
+    "pair_id": 6,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "(((x*y)*z)*w)",
+    "rhs": "(x*(y*(z*w)))",
+    "reference": "P",
+    "steps": [
+      "(((x*y)*z)*w)",
+      "((x*y)*(z*w))",
+      "(x*(y*(z*w)))"
+    ],
+    "table": null,
+    "witness": null
+  },
+  {
+    "id": 18,
+    "split": "remaining20",
+    "pair_id": 9,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((x*x)*(y*y))",
+    "rhs": "(x*y)",
+    "reference": "P",
+    "steps": [
+      "((x*x)*(y*y))",
+      "(x*(y*y))",
+      "(x*y)"
+    ],
+    "table": null,
+    "witness": null
+  },
+  {
+    "id": 19,
+    "split": "remaining20",
+    "pair_id": 12,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "(x*((y*z)*z))",
+    "rhs": "((x*y)*z)",
+    "reference": "P",
+    "steps": [
+      "(x*((y*z)*z))",
+      "(x*(y*(z*z)))",
+      "(x*(y*z))",
+      "((x*y)*z)"
+    ],
+    "table": null,
+    "witness": null
+  },
+  {
+    "id": 20,
+    "split": "remaining20",
+    "pair_id": 11,
+    "rule": "AI",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))",
+      "(a*a) = a"
+    ],
+    "lhs": "(((x*x)*y)*z)",
+    "rhs": "(x*(y*z))",
+    "reference": "P",
+    "steps": [
+      "(((x*x)*y)*z)",
+      "((x*y)*z)",
+      "(x*(y*z))"
+    ],
+    "table": null,
+    "witness": null
+  },
+  {
+    "id": 21,
+    "split": "remaining20",
+    "pair_id": 5,
+    "rule": "A",
+    "laws": [
+      "((a*b)*c) = (a*(b*c))"
+    ],
+    "lhs": "((x*y)*z)",
+    "rhs": "(y*(x*z))",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "x": 0,
+      "y": 1,
+      "z": 0
+    }
+  },
+  {
+    "id": 22,
+    "split": "remaining20",
+    "pair_id": 4,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(((x*y)*z)*w)",
+    "rhs": "(w*(z*(x*y)))",
+    "reference": "P",
+    "steps": [
+      "(((x*y)*z)*w)",
+      "(w*((x*y)*z))",
+      "(w*(z*(x*y)))"
+    ],
+    "table": null,
+    "witness": null
+  },
+  {
+    "id": 23,
+    "split": "remaining20",
+    "pair_id": 9,
+    "rule": "I",
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((x*x)*(y*y))",
+    "rhs": "(y*x)",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "x": 0,
+      "y": 1
+    }
+  },
+  {
+    "id": 24,
+    "split": "remaining20",
+    "pair_id": 2,
+    "rule": "C",
+    "laws": [
+      "(a*b) = (b*a)"
+    ],
+    "lhs": "(x*(y*z))",
+    "rhs": "((x*z)*y)",
+    "reference": "D",
+    "steps": null,
+    "table": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "witness": {
+      "x": 0,
+      "y": 1,
+      "z": 0
+    }
+  }
+]
