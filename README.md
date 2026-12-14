@@ -1,47 +1,73 @@
-# 先证明还是先证伪？等式推理中的策略成本
+# Prove or Disprove First?
 
-NLP 课程项目。每道题给定二元运算的若干等式。模型可以逐步改写目标左式（P），或者给出满足前提却违反目标的二元素运算表（D）。验证器逐步检查证明，或枚举运算表上的赋值。题集包含 12 对相近题目，证明和反例各 12 题。
+When a language model has two calls to settle an equation, should it spend the first call choosing a strategy or try to solve the problem immediately?
 
-[第一、二阶段手动试验](NLP-start/README.md) · [GPU 运行说明](NLP-start/GPU_GUIDE.md) · [逐题记录](NLP-start/results/thinking_items_24.csv) · [策略汇总](NLP-start/results/thinking_policy_replay_24.csv) · [完整复评](NLP-start/runs/thinking-k1-t8192/notation_audit24.json)
+In this NLP course project, **trying a counterexample first solved 18 of 24 problems**, compared with **16 of 24** when the model chose a direction first. The counterexample-first policy used **14.4% fewer output tokens**. These results come from a small pilot with Qwen3-4B-Thinking-2507.
 
-## 24 题试验结果
+[Item results](results/thinking_items_24.csv) · [Policy costs](results/thinking_policy_replay_24.csv) · [Scoring audit](runs/thinking-k1-t8192/notation_audit24.json)
 
-每题最多调用两次。固定顺序在首次成功时停止，失败后换方向；ROUTE 先用一次调用选方向，再尝试所选分支。各分支独立采集，切换方向时不传递反馈。下表由 Qwen3-4B-Thinking-2507 的 72 条记录离线回放，成本包含失败尝试和方向选择。一次路由没有生成有效选择，因此 ROUTE 共调用 47 次。
+## Reproduce the results offline
 
-| 策略 | 严格通过 | 严格调用 | 严格输出 token | 规范化通过 | 规范化调用 | 规范化输出 token |
-|---|---:|---:|---:|---:|---:|---:|
-| 只证明 P | 6/24 | 24 | 109,284 | 9/24 | 24 | 109,284 |
-| 只证伪 D | 12/24 | 24 | 105,067 | 12/24 | 24 | 105,067 |
-| 先证明 PD | 18/24 | 42 | 192,656 | 21/24 | 39 | 180,818 |
-| 先证伪 DP | 18/24 | 36 | 159,553 | 21/24 | 36 | 159,553 |
-| 模型选方向 ROUTE | 16/24 | 47 | 186,422 | 19/24 | 47 | 186,422 |
-
-本轮 DP 比 ROUTE 多解 2 题，少用 14.4% 输出 token。这里限制每题调用次数，实际 token 用量随策略变化。5 次调用达到 8192 token 上限。严格评分为主，补充分析允许给完整表达式补一层外括号、把首尾相接的等式转换为表达式序列，再由原验证器检查。Thinking 的 Q5、Q10、Q15 因此通过。
-
-## 模型配置与局限
-
-| 配置 | 任一分支通过（严格） | 任一分支通过（规范化） | 按方向选择通过（严格 / 规范化） |
-|---|---:|---:|---:|
-| Qwen3-4B-Instruct-2507 直接作答 | 1/24 | 2/24 | 0/24 · 1/24 |
-| 同模型先简述再作答 | 3/24 | 4/24 | 3/24 · 4/24 |
-| Qwen3-4B-Thinking-2507 | 18/24 | 21/24 | 16/24 · 19/24 |
-
-简述组复用直接作答的方向选择。Thinking 单独选方向，采样参数和输出上限也有变化，不能只归因于训练方式。4 道开发题用于调整流程；其余 20 题中严格评分 DP 为 16/20，ROUTE 为 14/20。样本小且模板相关，结论限于本次试验。
-
-## 离线复核
-
-在仓库根目录运行，使用 Python 3.10+，无需下载权重或连接 GPU。命令会从已保存的记录重新生成相应汇总。
+Run these commands from the repository root with Python 3.10 or later. They use only the standard library and the saved responses. No GPU, API key, or model download is needed.
 
 ```bash
-cd NLP-start
 python pilot.py --test
-python replay.py
-python auto_pilot.py report --size 24
-python compare_prompts.py report
-python compare_reasoning.py report
 python notation_audit.py
 ```
 
-Windows 和 Linux 均可运行上述命令。最后一条会复核 Thinking 的 72 条记录。原采集脚本 `thinking_pilot.py report --size 24` 按 Linux 路径校验配置，仅在 Linux 上运行。
+The first command checks the reference solutions and six invalid examples. The second regrades all three model configurations and prints scores for the four development problems, the remaining 20, and all 24. It regenerates the [audit JSON](runs/thinking-k1-t8192/notation_audit24.json).
 
-[运行快照](NLP-start/runs/)包含四题预实验、提示词对照、24 题基线、简述组和 Thinking 组。Thinking 保存分隔标记后的最终答案和总输出长度。重新采集时请在单独目录使用新运行名或新输出目录，保留原记录。配置中的 AutoDL 路径只用于描述采集环境。
+## What counts as a solution?
+
+Each problem gives a binary operation, one or more laws, and a proposed identity. The 12 pairs of problems share premises within each pair. One identity in each pair has a proof; the other has a counterexample.
+
+- **Prove (P):** Submit a sequence of expressions. The verifier checks both endpoints and requires each step to apply one law to one subexpression, in either direction.
+- **Disprove (D):** Submit a 2 × 2 operation table on `{0, 1}`. The verifier checks that every premise holds for every assignment and that the target fails for at least one assignment.
+
+For example, under idempotence, `x*x = x`, the chain `((x*y)*(x*y)) → (x*y) → ((x*x)*y)` is valid. The first step contracts a repeated expression. The second expands only `x`. An `unknown` response earns no credit and says nothing about whether the identity holds.
+
+## Does routing pay off?
+
+We recorded three independent responses per problem: a direction choice, a proof attempt, and a counterexample attempt. We replayed five policies on these [72 calls](runs/thinking-k1-t8192/summary24.json). A policy stops at the first verified answer. When a policy switches directions, the second attempt receives no feedback from the first.
+
+| Policy | Strict solved | Calls | Output tokens | Normalized solved | Calls | Output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Proof only (P) | 6/24 | 24 | 109,284 | 9/24 | 24 | 109,284 |
+| Counterexample only (D) | 12/24 | 24 | 105,067 | 12/24 | 24 | 105,067 |
+| Proof, then counterexample (PD) | 18/24 | 42 | 192,656 | 21/24 | 39 | 180,818 |
+| Counterexample, then proof (DP) | **18/24** | **36** | **159,553** | **21/24** | **36** | **159,553** |
+| Choose a direction, then try it (ROUTE) | 16/24 | 47 | 186,422 | 19/24 | 47 | 186,422 |
+
+The router chose correctly on 21 of 24 problems, but choosing consumed 74,542 output tokens. One choice hit the output limit, leaving no direction to follow. That explains why ROUTE used 47 calls instead of 48. The budget limits calls per problem, not total tokens. Counts include unsuccessful attempts.
+
+**Strict scoring** requires the specified syntax. **Normalized scoring** also accepts a missing pair of outer parentheses or a connected list of equations expressed as a sequence of terms. The same verifier checks every rewrite. This recovered proofs 5, 10, and 15 for the Thinking model. Earlier success can eliminate a second call, so normalization can change costs as well as scores.
+
+## Model comparison
+
+“Either” counts problems with a verified answer in at least one branch. “Routed” counts only answers from the branch the model selected.
+
+| Configuration | Either, strict | Either, normalized | Routed, strict | Routed, normalized |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3-4B-Instruct-2507, direct JSON | 1/24 | 2/24 | 0/24 | 1/24 |
+| Same model, brief explanation before JSON | 3/24 | 4/24 | 3/24 | 4/24 |
+| Qwen3-4B-Thinking-2507 | 18/24 | 21/24 | 16/24 | 19/24 |
+
+The explanation condition reused the direct model's choices. The Thinking model made its own choices and used different sampling settings and a larger output budget. Five of its 72 calls hit the 8,192-token cap. These comparisons cannot isolate the effect of training alone.
+
+We used four problems to develop the workflow. On the [remaining 20](runs/thinking-k1-t8192/remaining20/summary.json), DP solved 16 and ROUTE solved 14 under strict scoring. The sample is small and the problems share templates, so the best order may differ on other datasets.
+
+## Project files
+
+- [Manual pilot](docs/manual-pilot.md) and [16 saved responses](data/pilot_stages_1_2.jsonl): run `python replay.py` to verify the first two stages.
+- [GPU guide](docs/GPU_GUIDE.md) and [run snapshots](runs/): model settings, recorded answers, and summaries. Run new experiments in a separate directory to preserve these snapshots.
+- [Verifier](pilot.py), [Instruct runner](auto_pilot.py), [Thinking runner](thinking_pilot.py), and [notation audit](notation_audit.py): the code behind the results.
+
+For a more detailed breakdown, run the following commands from the repository root:
+
+```bash
+python auto_pilot.py report --size 24
+python compare_prompts.py report
+python compare_reasoning.py report
+```
+
+On Linux, `python thinking_pilot.py report --size 24` also reproduces the original Thinking summary. Its configuration check uses the Linux model path recorded during collection. On Windows, use `python notation_audit.py` for the cross-platform comparison.
