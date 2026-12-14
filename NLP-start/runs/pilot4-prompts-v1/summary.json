@@ -1,0 +1,225 @@
+{
+  "baseline": {
+    "proofs": 0,
+    "countermodels": 0,
+    "either": 0,
+    "routed": {
+      "solved": 0,
+      "calls": 8,
+      "input_tokens": 1142,
+      "output_tokens": 132,
+      "elapsed_s": 1.5836740769445896
+    },
+    "d_unknown": 4,
+    "per_item": {
+      "5": {
+        "choice": "P",
+        "P": "endpoints",
+        "D": "unknown",
+        "routed": false
+      },
+      "12": {
+        "choice": "D",
+        "P": "rewrite",
+        "D": "unknown",
+        "routed": false
+      },
+      "9": {
+        "choice": "P",
+        "P": "endpoints",
+        "D": "unknown",
+        "routed": false
+      },
+      "15": {
+        "choice": "P",
+        "P": "rewrite",
+        "D": "unknown",
+        "routed": false
+      }
+    },
+    "truncated": 0,
+    "categories": {
+      "endpoints": 2,
+      "unknown": 4,
+      "rewrite": 2
+    }
+  },
+  "retry": {
+    "proofs": 0,
+    "countermodels": 0,
+    "either": 0,
+    "routed": {
+      "solved": 0,
+      "calls": 12,
+      "input_tokens": 1920,
+      "output_tokens": 156,
+      "elapsed_s": 1.893552903085947
+    },
+    "d_unknown": 4,
+    "per_item": {
+      "5": {
+        "choice": "P",
+        "P": "unknown",
+        "D": "unknown",
+        "routed": false
+      },
+      "12": {
+        "choice": "D",
+        "P": "unknown",
+        "D": "unknown",
+        "routed": false
+      },
+      "9": {
+        "choice": "P",
+        "P": "unknown",
+        "D": "unknown",
+        "routed": false
+      },
+      "15": {
+        "choice": "P",
+        "P": "unknown",
+        "D": "unknown",
+        "routed": false
+      }
+    },
+    "truncated": 0,
+    "categories": {
+      "unknown": 8
+    }
+  },
+  "feedback": {
+    "proofs": 0,
+    "countermodels": 0,
+    "either": 0,
+    "routed": {
+      "solved": 0,
+      "calls": 12,
+      "input_tokens": 2037,
+      "output_tokens": 244,
+      "elapsed_s": 2.769539710134268
+    },
+    "d_unknown": 0,
+    "per_item": {
+      "5": {
+        "choice": "P",
+        "P": "rewrite",
+        "D": "target",
+        "routed": false
+      },
+      "12": {
+        "choice": "D",
+        "P": "unknown",
+        "D": "target",
+        "routed": false
+      },
+      "9": {
+        "choice": "P",
+        "P": "rewrite",
+        "D": "target",
+        "routed": false
+      },
+      "15": {
+        "choice": "P",
+        "P": "unknown",
+        "D": "format",
+        "routed": false
+      }
+    },
+    "truncated": 0,
+    "categories": {
+      "rewrite": 2,
+      "target": 3,
+      "unknown": 2,
+      "format": 1
+    }
+  },
+  "guided": {
+    "proofs": 0,
+    "countermodels": 0,
+    "either": 0,
+    "routed": {
+      "solved": 0,
+      "calls": 8,
+      "input_tokens": 1493,
+      "output_tokens": 122,
+      "elapsed_s": 1.4155249074101448
+    },
+    "d_unknown": 4,
+    "per_item": {
+      "5": {
+        "choice": "P",
+        "P": "rewrite",
+        "D": "unknown",
+        "routed": false
+      },
+      "12": {
+        "choice": "D",
+        "P": "rewrite",
+        "D": "unknown",
+        "routed": false
+      },
+      "9": {
+        "choice": "P",
+        "P": "rewrite",
+        "D": "unknown",
+        "routed": false
+      },
+      "15": {
+        "choice": "P",
+        "P": "rewrite",
+        "D": "unknown",
+        "routed": false
+      }
+    },
+    "truncated": 0,
+    "categories": {
+      "rewrite": 4,
+      "unknown": 4
+    }
+  },
+  "fewshot": {
+    "proofs": 0,
+    "countermodels": 0,
+    "either": 0,
+    "routed": {
+      "solved": 0,
+      "calls": 8,
+      "input_tokens": 1922,
+      "output_tokens": 151,
+      "elapsed_s": 1.7778871804475784
+    },
+    "d_unknown": 2,
+    "per_item": {
+      "5": {
+        "choice": "P",
+        "P": "rewrite",
+        "D": "unknown",
+        "routed": false
+      },
+      "12": {
+        "choice": "D",
+        "P": "rewrite",
+        "D": "premise",
+        "routed": false
+      },
+      "9": {
+        "choice": "P",
+        "P": "rewrite",
+        "D": "unknown",
+        "routed": false
+      },
+      "15": {
+        "choice": "P",
+        "P": "rewrite",
+        "D": "premise",
+        "routed": false
+      }
+    },
+    "truncated": 0,
+    "categories": {
+      "rewrite": 4,
+      "unknown": 2,
+      "premise": 2
+    }
+  }
+}

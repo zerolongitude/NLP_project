@@ -1,0 +1,159 @@
+{
+  "n": 24,
+  "logged_calls": 72,
+  "categories": {
+    "route": 24,
+    "rewrite": 5,
+    "unknown": 26,
+    "format": 13,
+    "endpoints": 3,
+    "valid": 1
+  },
+  "truncated": 0,
+  "correct_routes": 17,
+  "bad_routes": 0,
+  "first_attempt": {
+    "P": {
+      "solved": 1,
+      "eligible": 12
+    },
+    "D": {
+      "solved": 0,
+      "eligible": 12
+    }
+  },
+  "budgets": {
+    "1": {
+      "P": {
+        "solved": 1,
+        "calls": 24,
+        "input_tokens": 3602,
+        "output_tokens": 735,
+        "elapsed_s": 8.245776433497667
+      },
+      "D": {
+        "solved": 0,
+        "calls": 24,
+        "input_tokens": 3362,
+        "output_tokens": 144,
+        "elapsed_s": 2.1738848350942135
+      },
+      "PD": {
+        "solved": 1,
+        "calls": 24,
+        "input_tokens": 3602,
+        "output_tokens": 735,
+        "elapsed_s": 8.245776433497667
+      },
+      "DP": {
+        "solved": 0,
+        "calls": 24,
+        "input_tokens": 3362,
+        "output_tokens": 144,
+        "elapsed_s": 2.1738848350942135
+      },
+      "route": {
+        "solved": 0,
+        "calls": 24,
+        "input_tokens": 3362,
+        "output_tokens": 144,
+        "elapsed_s": 2.214923322200775
+      },
+      "random_expected": {
+        "solved": 0.5,
+        "calls": 24.0,
+        "input_tokens": 3482.0,
+        "output_tokens": 439.5,
+        "elapsed_s": 5.20983063429594
+      }
+    },
+    "2": {
+      "P": {
+        "solved": 1,
+        "calls": 47,
+        "input_tokens": 6832,
+        "output_tokens": 873,
+        "elapsed_s": 10.32679833099246
+      },
+      "D": {
+        "solved": 1,
+        "calls": 48,
+        "input_tokens": 6964,
+        "output_tokens": 879,
+        "elapsed_s": 10.41966126859188
+      },
+      "PD": {
+        "solved": 1,
+        "calls": 47,
+        "input_tokens": 6832,
+        "output_tokens": 873,
+        "elapsed_s": 10.32679833099246
+      },
+      "DP": {
+        "solved": 1,
+        "calls": 48,
+        "input_tokens": 6964,
+        "output_tokens": 879,
+        "elapsed_s": 10.41966126859188
+      },
+      "route": {
+        "solved": 0,
+        "calls": 48,
+        "input_tokens": 6874,
+        "output_tokens": 731,
+        "elapsed_s": 8.953851774334908
+      },
+      "random_expected": {
+        "solved": 1.0,
+        "calls": 47.5,
+        "input_tokens": 6898.0,
+        "output_tokens": 876.0,
+        "elapsed_s": 10.37322979979217
+      }
+    },
+    "3": {
+      "P": {
+        "solved": 1,
+        "calls": 47,
+        "input_tokens": 6832,
+        "output_tokens": 873,
+        "elapsed_s": 10.32679833099246
+      },
+      "D": {
+        "solved": 1,
+        "calls": 48,
+        "input_tokens": 6964,
+        "output_tokens": 879,
+        "elapsed_s": 10.41966126859188
+      },
+      "PD": {
+        "solved": 1,
+        "calls": 47,
+        "input_tokens": 6832,
+        "output_tokens": 873,
+        "elapsed_s": 10.32679833099246
+      },
+      "DP": {
+        "solved": 1,
+        "calls": 48,
+        "input_tokens": 6964,
+        "output_tokens": 879,
+        "elapsed_s": 10.41966126859188
+      },
+      "route": {
+        "solved": 1,
+        "calls": 72,
+        "input_tokens": 10326,
+        "output_tokens": 1023,
+        "elapsed_s": 12.634584590792656
+      },
+      "random_expected": {
+        "solved": 1.0,
+        "calls": 47.5,
+        "input_tokens": 6898.0,
+        "output_tokens": 876.0,
+        "elapsed_s": 10.37322979979217
+      }
+    }
+  }
+}

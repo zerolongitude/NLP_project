@@ -1,0 +1,1235 @@
+{
+  "audit_sha256": "882ee7564b57e75e4440c37449d7ddf30a7fffe04796dac123aeabb1e5117b9b",
+  "checker_sha256": "1db6ea092622ce833ce7476d7a1384ae46504fe1ca0168e69f55f9ec767ad932",
+  "groups": {
+    "pilot4": [
+      5,
+      12,
+      9,
+      15
+    ],
+    "remaining20": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      10,
+      11,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "all24": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ]
+  },
+  "results": {
+    "Thinking": {
+      "changes": [
+        {
+          "id": 5,
+          "original": "{\"steps\": [\"((x*(y*z))*w)\", \"x*((y*z)*w)\", \"x*(y*(z*w))\"]}",
+          "normalized": [
+            "((x*(y*z))*w)",
+            "(x*((y*z)*w))",
+            "(x*(y*(z*w)))"
+          ],
+          "category": "valid",
+          "feedback": "证明通过，共 2 步。"
+        },
+        {
+          "id": 15,
+          "original": "{\"steps\": [\"((x*y)*(x*y)) = (x*y)\", \"(x*y) = ((x*x)*y)\"]}",
+          "normalized": [
+            "((x*y)*(x*y))",
+            "(x*y)",
+            "((x*x)*y)"
+          ],
+          "category": "valid",
+          "feedback": "证明通过，共 2 步。"
+        },
+        {
+          "id": 10,
+          "original": "{\"steps\": [\"x*(y*(z*x))\", \"x*((y*z)*x)\", \"(x*(y*z))*x\", \"((x*y)*z)*x\"]}",
+          "normalized": [
+            "(x*(y*(z*x)))",
+            "(x*((y*z)*x))",
+            "((x*(y*z))*x)",
+            "(((x*y)*z)*x)"
+          ],
+          "category": "valid",
+          "feedback": "证明通过，共 3 步。"
+        }
+      ],
+      "pilot4": {
+        "strict": {
+          "P": [],
+          "D": [
+            12,
+            9
+          ],
+          "Either": [
+            9,
+            12
+          ],
+          "Routed": [
+            12,
+            9
+          ],
+          "route_ok": 4,
+          "replay": {
+            "P": {
+              "solved": 0,
+              "calls": 4,
+              "input_tokens": 604,
+              "output_tokens": 17259
+            },
+            "D": {
+              "solved": 2,
+              "calls": 4,
+              "input_tokens": 564,
+              "output_tokens": 13534
+            },
+            "PD": {
+              "solved": 2,
+              "calls": 8,
+              "input_tokens": 1168,
+              "output_tokens": 30793
+            },
+            "DP": {
+              "solved": 2,
+              "calls": 6,
+              "input_tokens": 866,
+              "output_tokens": 23653
+            },
+            "route": {
+              "solved": 2,
+              "calls": 8,
+              "input_tokens": 1148,
+              "output_tokens": 30061
+            }
+          }
+        },
+        "normalized": {
+          "P": [
+            5,
+            15
+          ],
+          "D": [
+            12,
+            9
+          ],
+          "Either": [
+            5,
+            9,
+            12,
+            15
+          ],
+          "Routed": [
+            5,
+            12,
+            9,
+            15
+          ],
+          "route_ok": 4,
+          "replay": {
+            "P": {
+              "solved": 2,
+              "calls": 4,
+              "input_tokens": 604,
+              "output_tokens": 17259
+            },
+            "D": {
+              "solved": 2,
+              "calls": 4,
+              "input_tokens": 564,
+              "output_tokens": 13534
+            },
+            "PD": {
+              "solved": 4,
+              "calls": 6,
+              "input_tokens": 886,
+              "output_tokens": 26442
+            },
+            "DP": {
+              "solved": 4,
+              "calls": 6,
+              "input_tokens": 866,
+              "output_tokens": 23653
+            },
+            "route": {
+              "solved": 4,
+              "calls": 8,
+              "input_tokens": 1148,
+              "output_tokens": 30061
+            }
+          }
+        }
+      },
+      "remaining20": {
+        "strict": {
+          "P": [
+            1,
+            3,
+            4,
+            14,
+            19,
+            20
+          ],
+          "D": [
+            2,
+            6,
+            7,
+            8,
+            11,
+            13,
+            16,
+            21,
+            23,
+            24
+          ],
+          "Either": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            11,
+            13,
+            14,
+            16,
+            19,
+            20,
+            21,
+            23,
+            24
+          ],
+          "Routed": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            11,
+            13,
+            14,
+            19,
+            20,
+            21,
+            23,
+            24
+          ],
+          "route_ok": 17,
+          "replay": {
+            "P": {
+              "solved": 6,
+              "calls": 20,
+              "input_tokens": 3046,
+              "output_tokens": 92025
+            },
+            "D": {
+              "solved": 10,
+              "calls": 20,
+              "input_tokens": 2846,
+              "output_tokens": 91533
+            },
+            "PD": {
+              "solved": 16,
+              "calls": 34,
+              "input_tokens": 5036,
+              "output_tokens": 161863
+            },
+            "DP": {
+              "solved": 16,
+              "calls": 30,
+              "input_tokens": 4369,
+              "output_tokens": 135900
+            },
+            "route": {
+              "solved": 14,
+              "calls": 39,
+              "input_tokens": 5653,
+              "output_tokens": 156361
+            }
+          }
+        },
+        "normalized": {
+          "P": [
+            1,
+            3,
+            4,
+            10,
+            14,
+            19,
+            20
+          ],
+          "D": [
+            2,
+            6,
+            7,
+            8,
+            11,
+            13,
+            16,
+            21,
+            23,
+            24
+          ],
+          "Either": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            10,
+            11,
+            13,
+            14,
+            16,
+            19,
+            20,
+            21,
+            23,
+            24
+          ],
+          "Routed": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            10,
+            11,
+            13,
+            14,
+            19,
+            20,
+            21,
+            23,
+            24
+          ],
+          "route_ok": 17,
+          "replay": {
+            "P": {
+              "solved": 7,
+              "calls": 20,
+              "input_tokens": 3046,
+              "output_tokens": 92025
+            },
+            "D": {
+              "solved": 10,
+              "calls": 20,
+              "input_tokens": 2846,
+              "output_tokens": 91533
+            },
+            "PD": {
+              "solved": 17,
+              "calls": 33,
+              "input_tokens": 4891,
+              "output_tokens": 154376
+            },
+            "DP": {
+              "solved": 17,
+              "calls": 30,
+              "input_tokens": 4369,
+              "output_tokens": 135900
+            },
+            "route": {
+              "solved": 15,
+              "calls": 39,
+              "input_tokens": 5653,
+              "output_tokens": 156361
+            }
+          }
+        }
+      },
+      "all24": {
+        "strict": {
+          "P": [
+            1,
+            3,
+            4,
+            14,
+            19,
+            20
+          ],
+          "D": [
+            2,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            16,
+            21,
+            23,
+            24
+          ],
+          "Either": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            16,
+            19,
+            20,
+            21,
+            23,
+            24
+          ],
+          "Routed": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            9,
+            11,
+            12,
+            13,
+            14,
+            19,
+            20,
+            21,
+            23,
+            24
+          ],
+          "route_ok": 21,
+          "replay": {
+            "P": {
+              "solved": 6,
+              "calls": 24,
+              "input_tokens": 3650,
+              "output_tokens": 109284
+            },
+            "D": {
+              "solved": 12,
+              "calls": 24,
+              "input_tokens": 3410,
+              "output_tokens": 105067
+            },
+            "PD": {
+              "solved": 18,
+              "calls": 42,
+              "input_tokens": 6204,
+              "output_tokens": 192656
+            },
+            "DP": {
+              "solved": 18,
+              "calls": 36,
+              "input_tokens": 5235,
+              "output_tokens": 159553
+            },
+            "route": {
+              "solved": 16,
+              "calls": 47,
+              "input_tokens": 6801,
+              "output_tokens": 186422
+            }
+          }
+        },
+        "normalized": {
+          "P": [
+            1,
+            3,
+            4,
+            5,
+            10,
+            14,
+            15,
+            19,
+            20
+          ],
+          "D": [
+            2,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            16,
+            21,
+            23,
+            24
+          ],
+          "Either": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            19,
+            20,
+            21,
+            23,
+            24
+          ],
+          "Routed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            21,
+            23,
+            24
+          ],
+          "route_ok": 21,
+          "replay": {
+            "P": {
+              "solved": 9,
+              "calls": 24,
+              "input_tokens": 3650,
+              "output_tokens": 109284
+            },
+            "D": {
+              "solved": 12,
+              "calls": 24,
+              "input_tokens": 3410,
+              "output_tokens": 105067
+            },
+            "PD": {
+              "solved": 21,
+              "calls": 39,
+              "input_tokens": 5777,
+              "output_tokens": 180818
+            },
+            "DP": {
+              "solved": 21,
+              "calls": 36,
+              "input_tokens": 5235,
+              "output_tokens": 159553
+            },
+            "route": {
+              "solved": 19,
+              "calls": 47,
+              "input_tokens": 6801,
+              "output_tokens": 186422
+            }
+          }
+        }
+      }
+    },
+    "Direct": {
+      "changes": [
+        {
+          "id": 7,
+          "original": "{\"steps\": [\"((x*y)*z)*w\", \"((x*y)*(z*w))\", \"(x*(y*(w*z)))\"]}",
+          "normalized": [
+            "(((x*y)*z)*w)",
+            "((x*y)*(z*w))",
+            "(x*(y*(w*z)))"
+          ],
+          "category": "rewrite",
+          "feedback": "第 2 步不能用一条已知等式完成。"
+        },
+        {
+          "id": 12,
+          "original": "{\"steps\": [\"((x*y)*(x*y))\", \"(x*y)\", \"(x*y)\", \"(y*y)\", \"(y*y)*x\"]}",
+          "normalized": [
+            "((x*y)*(x*y))",
+            "(x*y)",
+            "(x*y)",
+            "(y*y)",
+            "((y*y)*x)"
+          ],
+          "category": "rewrite",
+          "feedback": "第 2 步不能用一条已知等式完成。"
+        },
+        {
+          "id": 16,
+          "original": "{\"steps\": [\"((x*y)*z)*w\", \"(x*y)*(z*w)\", \"(z*w)*(x*y)\", \"w*(y*(x*z))\"]}",
+          "normalized": [
+            "(((x*y)*z)*w)",
+            "((x*y)*(z*w))",
+            "((z*w)*(x*y))",
+            "(w*(y*(x*z)))"
+          ],
+          "category": "rewrite",
+          "feedback": "第 1 步不能用一条已知等式完成。"
+        },
+        {
+          "id": 17,
+          "original": "{\"steps\": [\"((x*y)*z)*w\", \"((x*y)*(z*w))\", \"x*(y*(z*w))\"]}",
+          "normalized": [
+            "(((x*y)*z)*w)",
+            "((x*y)*(z*w))",
+            "(x*(y*(z*w)))"
+          ],
+          "category": "valid",
+          "feedback": "证明通过，共 2 步。"
+        },
+        {
+          "id": 22,
+          "original": "{\"steps\": [\"((x*y)*z)*w\", \"(x*y)*(z*w)\", \"w*(z*(x*y))\"]}",
+          "normalized": [
+            "(((x*y)*z)*w)",
+            "((x*y)*(z*w))",
+            "(w*(z*(x*y)))"
+          ],
+          "category": "rewrite",
+          "feedback": "第 1 步不能用一条已知等式完成。"
+        }
+      ],
+      "pilot4": {
+        "strict": {
+          "P": [],
+          "D": [],
+          "Either": [],
+          "Routed": [],
+          "route_ok": 3,
+          "replay": {
+            "P": {
+              "solved": 0,
+              "calls": 4,
+              "input_tokens": 596,
+              "output_tokens": 133
+            },
+            "D": {
+              "solved": 0,
+              "calls": 4,
+              "input_tokens": 556,
+              "output_tokens": 24
+            },
+            "PD": {
+              "solved": 0,
+              "calls": 8,
+              "input_tokens": 1152,
+              "output_tokens": 157
+            },
+            "DP": {
+              "solved": 0,
+              "calls": 8,
+              "input_tokens": 1152,
+              "output_tokens": 157
+            },
+            "route": {
+              "solved": 0,
+              "calls": 8,
+              "input_tokens": 1142,
+              "output_tokens": 132
+            }
+          }
+        },
+        "normalized": {
+          "P": [],
+          "D": [],
+          "Either": [],
+          "Routed": [],
+          "route_ok": 3,
+          "replay": {
+            "P": {
+              "solved": 0,
+              "calls": 4,
+              "input_tokens": 596,
+              "output_tokens": 133
+            },
+            "D": {
+              "solved": 0,
+              "calls": 4,
+              "input_tokens": 556,
+              "output_tokens": 24
+            },
+            "PD": {
+              "solved": 0,
+              "calls": 8,
+              "input_tokens": 1152,
+              "output_tokens": 157
+            },
+            "DP": {
+              "solved": 0,
+              "calls": 8,
+              "input_tokens": 1152,
+              "output_tokens": 157
+            },
+            "route": {
+              "solved": 0,
+              "calls": 8,
+              "input_tokens": 1142,
+              "output_tokens": 132
+            }
+          }
+        }
+      },
+      "remaining20": {
+        "strict": {
+          "P": [
+            18
+          ],
+          "D": [],
+          "Either": [
+            18
+          ],
+          "Routed": [],
+          "route_ok": 14,
+          "replay": {
+            "P": {
+              "solved": 1,
+              "calls": 20,
+              "input_tokens": 3006,
+              "output_tokens": 602
+            },
+            "D": {
+              "solved": 0,
+              "calls": 20,
+              "input_tokens": 2806,
+              "output_tokens": 120
+            },
+            "PD": {
+              "solved": 1,
+              "calls": 39,
+              "input_tokens": 5680,
+              "output_tokens": 716
+            },
+            "DP": {
+              "solved": 1,
+              "calls": 40,
+              "input_tokens": 5812,
+              "output_tokens": 722
+            },
+            "route": {
+              "solved": 0,
+              "calls": 40,
+              "input_tokens": 5732,
+              "output_tokens": 599
+            }
+          }
+        },
+        "normalized": {
+          "P": [
+            17,
+            18
+          ],
+          "D": [],
+          "Either": [
+            17,
+            18
+          ],
+          "Routed": [
+            17
+          ],
+          "route_ok": 14,
+          "replay": {
+            "P": {
+              "solved": 2,
+              "calls": 20,
+              "input_tokens": 3006,
+              "output_tokens": 602
+            },
+            "D": {
+              "solved": 0,
+              "calls": 20,
+              "input_tokens": 2806,
+              "output_tokens": 120
+            },
+            "PD": {
+              "solved": 2,
+              "calls": 38,
+              "input_tokens": 5536,
+              "output_tokens": 710
+            },
+            "DP": {
+              "solved": 2,
+              "calls": 40,
+              "input_tokens": 5812,
+              "output_tokens": 722
+            },
+            "route": {
+              "solved": 1,
+              "calls": 40,
+              "input_tokens": 5732,
+              "output_tokens": 599
+            }
+          }
+        }
+      },
+      "all24": {
+        "strict": {
+          "P": [
+            18
+          ],
+          "D": [],
+          "Either": [
+            18
+          ],
+          "Routed": [],
+          "route_ok": 17,
+          "replay": {
+            "P": {
+              "solved": 1,
+              "calls": 24,
+              "input_tokens": 3602,
+              "output_tokens": 735
+            },
+            "D": {
+              "solved": 0,
+              "calls": 24,
+              "input_tokens": 3362,
+              "output_tokens": 144
+            },
+            "PD": {
+              "solved": 1,
+              "calls": 47,
+              "input_tokens": 6832,
+              "output_tokens": 873
+            },
+            "DP": {
+              "solved": 1,
+              "calls": 48,
+              "input_tokens": 6964,
+              "output_tokens": 879
+            },
+            "route": {
+              "solved": 0,
+              "calls": 48,
+              "input_tokens": 6874,
+              "output_tokens": 731
+            }
+          }
+        },
+        "normalized": {
+          "P": [
+            17,
+            18
+          ],
+          "D": [],
+          "Either": [
+            17,
+            18
+          ],
+          "Routed": [
+            17
+          ],
+          "route_ok": 17,
+          "replay": {
+            "P": {
+              "solved": 2,
+              "calls": 24,
+              "input_tokens": 3602,
+              "output_tokens": 735
+            },
+            "D": {
+              "solved": 0,
+              "calls": 24,
+              "input_tokens": 3362,
+              "output_tokens": 144
+            },
+            "PD": {
+              "solved": 2,
+              "calls": 46,
+              "input_tokens": 6688,
+              "output_tokens": 867
+            },
+            "DP": {
+              "solved": 2,
+              "calls": 48,
+              "input_tokens": 6964,
+              "output_tokens": 879
+            },
+            "route": {
+              "solved": 1,
+              "calls": 48,
+              "input_tokens": 6874,
+              "output_tokens": 731
+            }
+          }
+        }
+      }
+    },
+    "Explain": {
+      "changes": [
+        {
+          "id": 7,
+          "original": "{\"steps\": [\"((x*y)*z)*w\", \"((x*y)*(z*w))\", \"(x*(y*(w*z)))\"]}",
+          "normalized": [
+            "(((x*y)*z)*w)",
+            "((x*y)*(z*w))",
+            "(x*(y*(w*z)))"
+          ],
+          "category": "rewrite",
+          "feedback": "第 2 步不能用一条已知等式完成。"
+        },
+        {
+          "id": 17,
+          "original": "{\"steps\": [\"((x*y)*z)*w\", \"((x*y)*(z*w))\", \"x*(y*(z*w))\"]}",
+          "normalized": [
+            "(((x*y)*z)*w)",
+            "((x*y)*(z*w))",
+            "(x*(y*(z*w)))"
+          ],
+          "category": "valid",
+          "feedback": "证明通过，共 2 步。"
+        }
+      ],
+      "pilot4": {
+        "strict": {
+          "P": [],
+          "D": [],
+          "Either": [],
+          "Routed": [],
+          "route_ok": 3,
+          "replay": {
+            "P": {
+              "solved": 0,
+              "calls": 4,
+              "input_tokens": 724,
+              "output_tokens": 456
+            },
+            "D": {
+              "solved": 0,
+              "calls": 4,
+              "input_tokens": 684,
+              "output_tokens": 584
+            },
+            "PD": {
+              "solved": 0,
+              "calls": 8,
+              "input_tokens": 1408,
+              "output_tokens": 1040
+            },
+            "DP": {
+              "solved": 0,
+              "calls": 8,
+              "input_tokens": 1408,
+              "output_tokens": 1040
+            },
+            "route": {
+              "solved": 0,
+              "calls": 8,
+              "input_tokens": 1270,
+              "output_tokens": 497
+            }
+          }
+        },
+        "normalized": {
+          "P": [],
+          "D": [],
+          "Either": [],
+          "Routed": [],
+          "route_ok": 3,
+          "replay": {
+            "P": {
+              "solved": 0,
+              "calls": 4,
+              "input_tokens": 724,
+              "output_tokens": 456
+            },
+            "D": {
+              "solved": 0,
+              "calls": 4,
+              "input_tokens": 684,
+              "output_tokens": 584
+            },
+            "PD": {
+              "solved": 0,
+              "calls": 8,
+              "input_tokens": 1408,
+              "output_tokens": 1040
+            },
+            "DP": {
+              "solved": 0,
+              "calls": 8,
+              "input_tokens": 1408,
+              "output_tokens": 1040
+            },
+            "route": {
+              "solved": 0,
+              "calls": 8,
+              "input_tokens": 1270,
+              "output_tokens": 497
+            }
+          }
+        }
+      },
+      "remaining20": {
+        "strict": {
+          "P": [
+            3,
+            4,
+            20
+          ],
+          "D": [],
+          "Either": [
+            3,
+            4,
+            20
+          ],
+          "Routed": [
+            3,
+            4,
+            20
+          ],
+          "route_ok": 14,
+          "replay": {
+            "P": {
+              "solved": 3,
+              "calls": 20,
+              "input_tokens": 3646,
+              "output_tokens": 2121
+            },
+            "D": {
+              "solved": 0,
+              "calls": 20,
+              "input_tokens": 3446,
+              "output_tokens": 3223
+            },
+            "PD": {
+              "solved": 3,
+              "calls": 37,
+              "input_tokens": 6575,
+              "output_tokens": 4898
+            },
+            "DP": {
+              "solved": 3,
+              "calls": 40,
+              "input_tokens": 7092,
+              "output_tokens": 5344
+            },
+            "route": {
+              "solved": 3,
+              "calls": 40,
+              "input_tokens": 6372,
+              "output_tokens": 3402
+            }
+          }
+        },
+        "normalized": {
+          "P": [
+            3,
+            4,
+            17,
+            20
+          ],
+          "D": [],
+          "Either": [
+            3,
+            4,
+            17,
+            20
+          ],
+          "Routed": [
+            3,
+            4,
+            17,
+            20
+          ],
+          "route_ok": 14,
+          "replay": {
+            "P": {
+              "solved": 4,
+              "calls": 20,
+              "input_tokens": 3646,
+              "output_tokens": 2121
+            },
+            "D": {
+              "solved": 0,
+              "calls": 20,
+              "input_tokens": 3446,
+              "output_tokens": 3223
+            },
+            "PD": {
+              "solved": 4,
+              "calls": 36,
+              "input_tokens": 6399,
+              "output_tokens": 4828
+            },
+            "DP": {
+              "solved": 4,
+              "calls": 40,
+              "input_tokens": 7092,
+              "output_tokens": 5344
+            },
+            "route": {
+              "solved": 4,
+              "calls": 40,
+              "input_tokens": 6372,
+              "output_tokens": 3402
+            }
+          }
+        }
+      },
+      "all24": {
+        "strict": {
+          "P": [
+            3,
+            4,
+            20
+          ],
+          "D": [],
+          "Either": [
+            3,
+            4,
+            20
+          ],
+          "Routed": [
+            3,
+            4,
+            20
+          ],
+          "route_ok": 17,
+          "replay": {
+            "P": {
+              "solved": 3,
+              "calls": 24,
+              "input_tokens": 4370,
+              "output_tokens": 2577
+            },
+            "D": {
+              "solved": 0,
+              "calls": 24,
+              "input_tokens": 4130,
+              "output_tokens": 3807
+            },
+            "PD": {
+              "solved": 3,
+              "calls": 45,
+              "input_tokens": 7983,
+              "output_tokens": 5938
+            },
+            "DP": {
+              "solved": 3,
+              "calls": 48,
+              "input_tokens": 8500,
+              "output_tokens": 6384
+            },
+            "route": {
+              "solved": 3,
+              "calls": 48,
+              "input_tokens": 7642,
+              "output_tokens": 3899
+            }
+          }
+        },
+        "normalized": {
+          "P": [
+            3,
+            4,
+            17,
+            20
+          ],
+          "D": [],
+          "Either": [
+            3,
+            4,
+            17,
+            20
+          ],
+          "Routed": [
+            3,
+            4,
+            17,
+            20
+          ],
+          "route_ok": 17,
+          "replay": {
+            "P": {
+              "solved": 4,
+              "calls": 24,
+              "input_tokens": 4370,
+              "output_tokens": 2577
+            },
+            "D": {
+              "solved": 0,
+              "calls": 24,
+              "input_tokens": 4130,
+              "output_tokens": 3807
+            },
+            "PD": {
+              "solved": 4,
+              "calls": 44,
+              "input_tokens": 7807,
+              "output_tokens": 5868
+            },
+            "DP": {
+              "solved": 4,
+              "calls": 48,
+              "input_tokens": 8500,
+              "output_tokens": 6384
+            },
+            "route": {
+              "solved": 4,
+              "calls": 48,
+              "input_tokens": 7642,
+              "output_tokens": 3899
+            }
+          }
+        }
+      }
+    }
+  }
+}
