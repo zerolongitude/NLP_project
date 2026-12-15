@@ -1,0 +1,5 @@
+contrast,mean_pp,lower_pp,upper_pp
+direction,3.07,-3.947,10.088
+matched,4.825,-0.439,10.088
+fixed_solver_1847,5.263,0.439,10.088
+crossed,3.947,-0.731,8.772

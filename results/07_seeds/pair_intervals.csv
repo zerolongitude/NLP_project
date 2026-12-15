@@ -1,0 +1,4 @@
+contrast,mean_pp,lower_pp,upper_pp
+"14B vs 4B_1847 router, fixed solver 1847",8.333,1.316,15.789
+"14B vs 4B_1847 router, all solver seeds",6.579,-0.439,13.889
+Matched 14B DP minus ROUTE,5.263,2.193,8.772

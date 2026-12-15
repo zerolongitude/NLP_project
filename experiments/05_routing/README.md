@@ -1,6 +1,8 @@
 # 05 · Cross-model routing
 
-[Project](../../README.md) · [Previous · Output budget](../04_budget/README.md)
+[Project](../../README.md) · [Previous · Output budget](../04_budget/README.md) · [Next · Feedback](../06_feedback/README.md)
+
+This stage uses seed 1847. See [stage 07](../07_seeds/README.md) for three 14B trials and [stage 08](../08_routers/README.md) for both routers at all three seeds.
 
 A router chooses between proving an identity (P) and constructing a counterexample (D). The solver then gets one independent attempt in that direction. We tested Qwen3-4B-Thinking-2507 (4B) and Qwen3-14B-AWQ with thinking enabled (14B) in both roles. All tables below use strict verification unless stated otherwise.
 

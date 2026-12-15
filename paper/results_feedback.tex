@@ -1,0 +1,20 @@
+% Standalone paragraph for the results section. No additional packages needed.
+\paragraph{Does a rejected countermodel help proof generation?}
+We reused 35 verified disproofs from Qwen3-14B-AWQ and retried proof generation on the other 65 items. We compared a failure notice with the same notice plus the previous answer and verifier message, matching seeds and batch composition across the two new conditions. The original independent proof calls provided a historical baseline. On the 76 new items, the baseline, notice and full feedback solved 32, 34 and 30 items, respectively. Across all 100 items, the corresponding counts were 49, 51 and 48. Full feedback gained one item and lost four relative to the notice (two-sided exact McNemar $p=0.375$). Normalizing proof notation narrowed this gap to one item (54 vs.\ 55). Only 10 of the 65 failed disproofs supplied a rejected table. At this decoding seed, we found no clear benefit from adding the previous answer and verifier message.
+
+% Optional table for the appendix.
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\hline
+Condition & Orig. & New & All & Norm. \\
+\hline
+Independent & 17 & 32 & 49 & 54 \\
+Notice & 17 & 34 & 51 & 55 \\
+Full feedback & 18 & 30 & 48 & 54 \\
+\hline
+\end{tabular}
+\caption{Verified solutions with disproof first. The first three columns use strict grading on 24 original, 76 new and 100 pooled items. The last column rechecks all 100 after notation normalization.}
+\label{tab:feedback14}
+\end{table}

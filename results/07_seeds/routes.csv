@@ -1,0 +1,10 @@
+split,router,seed,n,correct,invalid,length,output_tokens
+original24,14B,1847,24,23,0,0,33866
+original24,14B,2026,24,24,0,0,39935
+original24,14B,42,24,22,0,0,45583
+extension76,14B,1847,76,64,0,0,189404
+extension76,14B,2026,76,58,1,1,228192
+extension76,14B,42,76,65,1,1,202892
+pooled100,14B,1847,100,87,0,0,223270
+pooled100,14B,2026,100,82,1,1,268127
+pooled100,14B,42,100,87,1,1,248475

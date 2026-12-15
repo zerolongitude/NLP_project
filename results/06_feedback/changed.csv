@@ -1,0 +1,12 @@
+id,d_failure,baseline,notice,feedback
+5,unknown,Notation,Valid,Valid
+14,unknown,Valid,Notation,Valid
+30,length,Format,Valid,Rewrite
+39,rejected_table,Endpoints,Format,Notation
+43,rejected_table,Notation,Format,Notation
+46,unknown,Valid,Format,Format
+60,unknown,Unknown,Valid,Limit
+66,unknown,Valid,Endpoints,Rewrite
+86,length,Endpoints,Valid,Valid
+95,unknown,Format,Valid,Notation
+97,unknown,Valid,Valid,Rewrite

@@ -10,6 +10,9 @@ Use `python reproduce.py` to verify saved results offline. For fresh inference, 
 | 03 | `python reproduce.py followup --bundle followup.zip` | `NLP-followup/` | `python followup/run.py plan`, then `bash followup/run_all.sh` |
 | 04 | `python reproduce.py budget --bundle budget.zip` | `budget_scale/` | `python budget.py plan`, then `python -u budget.py run` |
 | 05 | `python reproduce.py routing --bundle routing.zip` | `qwen14_compare/` | `python cross.py plan`, then `python -u cross.py pilot` and `python -u cross.py full` |
+| [06](../experiments/06_feedback/GPU.md) | `python reproduce.py feedback --bundle feedback14.zip` | `feedback14/` | `python feedback.py plan`, then `python -u feedback.py run` |
+| [07](../experiments/07_seeds/GPU.md) | `python reproduce.py seeds --bundle seeds14.zip` | `seeds14/` | `python seeds.py plan`, then `python -u seeds.py full` |
+| [08](../experiments/08_routers/GPU.md) | `python reproduce.py routers --bundle router4b.zip` | `router4b/` | `python router.py check`, then `python -u router.py run` |
 
 Copy your chosen zip to a fresh directory on a Linux GPU machine, extract it, activate the CUDA environment and change into the directory from the table. The recorded AutoDL setup used an RTX 4090, Python 3.12.3, PyTorch 2.8.0+cu128, vLLM 0.11.0 and Transformers 4.56.2.
 
@@ -23,6 +26,11 @@ Use one writer per folder. Resume a partial job with the same command and unchan
 - **03** expects Qwen3-4B-Instruct-2507 and Qwen3-4B-Thinking-2507 in `/root/autodl-tmp/models/`. The script runs them sequentially. The complete 478-request run produces `followup-results.zip`.
 - **04** uses the same 4B Thinking directory. The default 36-request study produces `budget-targeted.zip`. The optional `--full` run adds 192 requests to cover the entire extension. The repository reports only the targeted study.
 - **05** downloads Qwen3-14B-AWQ via ModelScope on first use if the files are missing. Provide the ModelScope Python package and space for the model under `/root/autodl-tmp/models/`. The full 300-request run includes the 12 pilot calls and produces `comparison-full.zip`.
+- **06** uses the installed 14B checkpoint, reuses 35 verified disproofs and makes 130 new proof calls. The result is `feedback14-results.zip`.
+- **07** uses the same 14B checkpoint. The `full` target makes 600 calls and saves `seeds14-full.zip`. The shorter `run` target stops after 296 calls.
+- **08** loads only Qwen3-4B-Thinking-2507. The bundle includes the archived 14B responses for scoring. Its 152 new choices produce `router4b-results.zip`.
+
+The last three bundles include the recorded predecessor logs in their own directory layout. Each collector verifies those records and checks its runtime. Leave the embedded inputs unchanged. To replay returned results, extract the new `results/` directory next to the collector in a fresh copy of its bundle and use the `report` command.
 
 ## Baseline collection details
 

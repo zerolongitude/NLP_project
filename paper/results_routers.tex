@@ -1,0 +1,14 @@
+% Matched three-seed comparison. See stage 07 for the DP comparison.
+\paragraph{Routing across three decoding seeds.}
+We evaluated both routers on the same 76 new identities with base seeds 1847, 2026 and 42. Within each run, both routers selected from the same 14B proof and disproof attempts. The 4B router yielded 22, 22 and 23 verified solutions, compared with 31, 21 and 26 for the 14B router. The mean gain was 4.82 percentage points (95\% paired bootstrap interval $[-0.44,10.09]$). We resampled the 38 identity pairs 50,000 times, keeping the three decodes together within each pair. This interval describes variation across pairs conditional on the observed decodes.
+
+\paragraph{Where the difference arose.}
+Across the three runs, both routers retained all 16 verified proofs. Of 74 available countermodels, the 4B router retained 51 and the 14B router retained 62. The 14B router produced fewer invalid choices (2 vs.\ 13) and used 43.3\% fewer output tokens for direction selection. Including the selected solver calls, the reduction was 20.4\% despite more calls (454 vs.\ 443). Token counts do not establish a reduction in latency or monetary cost.
+
+% Optional figure, requires graphicx.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{figures/router_comparison.pdf}
+\caption{Panel A shows 14B minus 4B verified solve counts when both routers share a base seed (rows) and select from the same 14B candidates (columns). The nine cells reuse the same requests. Panel B shows the countermodels retained on the diagonal. Counts include repeated identities across seeds.}
+\label{fig:matched-routers}
+\end{figure*}

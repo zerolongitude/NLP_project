@@ -1,0 +1,11 @@
+% Use \usepackage{graphicx} for the optional figure.
+\paragraph{Robustness to decoding seeds.}
+We repeated direction selection and both certificate attempts with Qwen3-14B-AWQ at three decoding seeds (1847, 2026 and 42). On the 76 new items, disproof first (DP) solved 32, 28 and 30 items. Routing solved 31, 21 and 26. The gap of one item at seed 1847 thus widened to four items on average. Routing retained every available proof across the three runs. All 12 missed solutions were countermodels, counting repeated items across seeds. Routing used 10.1\% fewer output tokens in aggregate, with more calls (454 vs.\ 382). On all 100 items, the mean solve rates were $49\pm1$\% for DP and $44\pm3$\% for routing (sample standard deviations in percentage points).
+
+% Optional full-width figure. Place the PDF in the paper's figures directory.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{figures/seed_robustness.pdf}
+\caption{Strict verification on the 76 new identities. The 4B reference in A uses only seed 1847. Each column in A holds the 14B certificate attempts fixed. In B, routing and certificate generation use the same base seed. Each bar gives the DP total, with the missed countermodels in orange.}
+\label{fig:seed-robustness}
+\end{figure*}

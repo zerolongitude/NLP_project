@@ -1,0 +1,19 @@
+split,grade,before,after,solved_before,solved_after,gain,loss,delta,discordant,p_exact_unadjusted
+pooled100,strict,notice,feedback,51,48,14,30 60 95 97,-3,5,0.375
+pooled100,strict,baseline,feedback,49,48,5 86,46 66 97,-1,5,1
+pooled100,strict,baseline,notice,49,51,5 30 60 86 95,14 46 66,2,8,0.7265625
+original24,strict,notice,feedback,17,18,14,,1,1,1
+original24,strict,baseline,feedback,17,18,5,,1,1,1
+original24,strict,baseline,notice,17,17,5,14,0,2,1
+extension76,strict,notice,feedback,34,30,,30 60 95 97,-4,4,0.125
+extension76,strict,baseline,feedback,32,30,86,46 66 97,-2,4,0.625
+extension76,strict,baseline,notice,32,34,30 60 86 95,46 66,2,6,0.6875
+pooled100,normalized,notice,feedback,55,54,39 43,30 60 97,-1,5,1
+pooled100,normalized,baseline,feedback,54,54,39 86 95,46 66 97,0,6,1
+pooled100,normalized,baseline,notice,54,55,30 60 86 95,43 46 66,1,7,1
+original24,normalized,notice,feedback,21,21,,,0,0,1
+original24,normalized,baseline,feedback,21,21,,,0,0,1
+original24,normalized,baseline,notice,21,21,,,0,0,1
+extension76,normalized,notice,feedback,34,33,39 43,30 60 97,-1,5,1
+extension76,normalized,baseline,feedback,33,33,39 86 95,46 66 97,0,6,1
+extension76,normalized,baseline,notice,33,34,30 60 86 95,43 46 66,1,7,1

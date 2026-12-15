@@ -15,13 +15,28 @@ EXP = ROOT / "experiments"
 RUN = ROOT / "runs"
 RES = ROOT / "results"
 DATA = ROOT / "data"
-PILOT, BASE, EXTRA, BUDGET, ROUTE = STAGES = (
+PILOT, BASE, EXTRA, BUDGET, ROUTE, FEEDBACK, SEEDS, ROUTERS = STAGES = (
     "01_pilot",
     "02_baselines",
     "03_followup",
     "04_budget",
     "05_routing",
+    "06_feedback",
+    "07_seeds",
+    "08_routers",
 )
+# These stages share a saved 14B baseline. Each collector checks the hashes
+# of its own code and inputs, so keep its original directory boundaries.
+SUPPLEMENTS = {
+    FEEDBACK: ("feedback", "feedback14", 130, ("scores", "changes", "items")),
+    SEEDS: (
+        "seeds",
+        "seeds14",
+        600,
+        ("scores", "summary", "items", "routes", "router_changes"),
+    ),
+    ROUTERS: ("router", "router4b", 152, ("directions", "grid", "paired", "items")),
+}
 CHOICES = {s.split("_", 1)[1]: s for s in STAGES}
 THINK = "thinking-k1-t8192"
 
@@ -42,6 +57,25 @@ def prepare(stage, work):
     def scripts(owner, *names):
         for name in names:
             copy(EXP / owner / name, work / name)
+
+    if stage in SUPPLEMENTS:
+        runner = SUPPLEMENTS[stage][0]
+        scripts(stage, runner + ".py", "test_" + runner + ".py")
+        copy(EXP / stage / "GPU.md", work / "README.md")
+        base = work / "frozen14" if stage == ROUTERS else work
+        frozen = base / "frozen"
+        prepare(ROUTE, frozen)
+        copy(RUN / ROUTE, frozen / "output14")
+        if stage in (SEEDS, ROUTERS):
+            for seed in (2026, 42):
+                copy(
+                    RUN / EXTRA / f"seed{seed}" / "attempts.jsonl",
+                    frozen / f"4b_{seed}.jsonl",
+                )
+        if stage == ROUTERS:
+            copy(EXP / SEEDS / "seeds.py", base / "seeds.py")
+            copy(RUN / SEEDS, base / "results")
+        return
 
     scripts(PILOT, "pilot.py", "export_dataset.py")
     if stage in (PILOT, BASE):
@@ -102,6 +136,18 @@ def replay(stage, work, args):
     def compare(folder, *names):
         for name in names:
             same(work / folder / name, RES / stage / name)
+
+    if stage in SUPPLEMENTS:
+        runner, _, count, tables = SUPPLEMENTS[stage]
+        if args.test_runner:
+            run("test_" + runner + ".py")
+        copy(RUN / stage, work / "results")
+        run(runner + ".py", "report")
+        compare("results", "status.json", *(name + ".csv" for name in tables))
+        if args.rebuild:
+            params = [str(work / "frozen")] if stage == SEEDS else []
+            run(EXP / stage / "analyse.py", *params)
+        return f"{count} new calls, {len(tables)} tables and log digest"
 
     if stage == PILOT:
         run("pilot.py", "--test")
@@ -178,7 +224,7 @@ def main():
     parser.add_argument(
         "--rebuild",
         action="store_true",
-        help="Regenerate follow-up, budget and routing figures and derived tables",
+        help="Regenerate figures and derived tables for stages 03 through 08",
     )
     parser.add_argument(
         "--bundle",
@@ -188,9 +234,9 @@ def main():
     )
     args = parser.parse_args()
     if args.bundle and args.stage in ("all", "pilot"):
-        parser.error("Select baselines, followup, budget or routing for --bundle")
+        parser.error("Choose a single stage from 02 through 08 for --bundle")
     if args.rebuild and args.stage in ("pilot", "baselines"):
-        parser.error("Use --rebuild with followup, budget, routing or all")
+        parser.error("Use --rebuild with stages 03 through 08 or all")
     for stage in STAGES if args.stage == "all" else [CHOICES[args.stage]]:
         with tempfile.TemporaryDirectory() as folder:
             work = Path(folder)
@@ -203,6 +249,7 @@ def main():
                     EXTRA: "NLP-followup",
                     BUDGET: "budget_scale",
                     ROUTE: "qwen14_compare",
+                    **{key: value[1] for key, value in SUPPLEMENTS.items()},
                 }[stage]
                 content = {
                     p.relative_to(work).as_posix(): p.read_bytes() for p in files

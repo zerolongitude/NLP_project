@@ -2,9 +2,9 @@
 
 Given two model calls, should a language model spend one choosing a direction or immediately try to find a counterexample?
 
-**On the 76 new identities, the answer depended on the model.** With Qwen3-4B-Thinking-2507, trying a counterexample first solved nine more problems than routing and used 3.2% fewer output tokens. With Qwen3-14B-AWQ, routing saved 13.8% of the output tokens and gave up one solve.
+**On 76 new identities, trying to disprove first solved 30 items on average with Qwen3-14B-AWQ. Asking the same model to choose a direction solved 26.** Across three decoding seeds, routing used 10.1% fewer output tokens in aggregate. All 12 missed solutions across the three runs were counterexamples.
 
-[Reproduce the study](#reproduce-the-study) · [100 identities](data/README.md) · [Cross-model results](experiments/05_routing/README.md) · [GPU instructions](docs/GPU_GUIDE.md)
+[Reproduce the study](#reproduce-the-study) · [100 identities](data/README.md) · [Feedback](experiments/06_feedback/README.md) · [Seed robustness](experiments/07_seeds/README.md) · [Matched routers](experiments/08_routers/README.md) · [GPU instructions](docs/GPU_GUIDE.md)
 
 ## Experiments in order
 
@@ -17,8 +17,11 @@ Read the stages in order to follow the research question. Each can also be repla
 | [03 · Robustness and extension](experiments/03_followup/README.md) | Do results hold across seeds, feedback conditions and 76 new items? | [Seed summary](results/03_followup/seed_summary.csv) · [Feedback](results/03_followup/feedback_changes.csv) | `python reproduce.py followup` |
 | [04 · Output budget](experiments/04_budget/README.md) | Does more generation recover previously truncated answers? | [36 selected requests](results/04_budget/budget_summary.csv) | `python reproduce.py budget` |
 | [05 · Cross-model routing](experiments/05_routing/README.md) | What changes when we swap the router or the solver? | [Policy scores](results/05_routing/scores.csv) · [Paired changes](results/05_routing/paired_changes.csv) | `python reproduce.py routing` |
+| [06 · 14B feedback](experiments/06_feedback/README.md) | Does a failed counterexample and checker message help the next proof? | [Scores](results/06_feedback/scores.csv) · [Paired tests](results/06_feedback/paired.csv) | `python reproduce.py feedback` |
+| [07 · 14B decoding seeds](experiments/07_seeds/README.md) | How stable are the solutions and token savings across three seeds? | [Summary](results/07_seeds/summary.csv) · [Missed solutions](results/07_seeds/missed.csv) | `python reproduce.py seeds` |
+| [08 · Matched routers](experiments/08_routers/README.md) | Which router selects more verified 14B candidates under matched seeds? | [Matched scores](results/08_routers/matched.csv) · [Intervals](results/08_routers/pair_intervals.csv) | `python reproduce.py routers` |
 
-Stages 04 and 05 both use the original 4B responses from stage 03. Stage 05 keeps the 8,192-token cap. It does not use the longer generations from stage 04.
+Stages 04 and 05 use the original 4B answers from stage 03. Stages 06 and 07 independently reuse the 14B answers from stage 05. Stage 08 adds the missing 4B routing decisions to stage 07. Only stage 04 increases the 8,192-token limit.
 
 ## How a problem is scored
 
@@ -31,20 +34,26 @@ The [dataset](data/README.md) has 50 matched pairs. Each pair shares the laws an
 
 We replay policies on the same recorded answers. Strict scoring uses the submitted syntax. The [notation audit](experiments/02_baselines/notation_audit.py) also tests limited repairs such as adding outer parentheses, while retaining the same mathematical checks.
 
-## Main comparison
+## Three-seed results
 
-Each model answered three prompts per identity at a limit of 8,192 output tokens per call. The first 24 items include four development problems. The main comparison below uses only the 76 additional items.
+We evaluated the 76 new items separately from the original 24, which include four development items. In each row, both routers choose from the same 14B proof and disproof attempts. Counts use strict verification.
 
-| Model | DP solved | ROUTE solved | DP output tokens | ROUTE output tokens |
-| --- | ---: | ---: | ---: | ---: |
-| Qwen3-4B-Thinking-2507 | 31/76 | 22/76 | 856,231 | 884,793 |
-| Qwen3-14B-AWQ | 32/76 | 31/76 | 662,273 | 570,906 |
+| Base seed | 14B DP | 4B router → 14B solver | 14B router → 14B solver |
+| --- | ---: | ---: | ---: |
+| 1847 | 32 | 22 | 31 |
+| 2026 | 28 | 22 | 21 |
+| 42 | 30 | 23 | 26 |
+| Mean solves out of 76 | **30.0** | **22.3** | **26.0** |
 
-![Strict solves and output tokens per item for both models on the 76 new problems](paper/figures/05_extension_policies.png)
+Switching routers gained nine solves at seed 1847, lost one at 2026 and gained three at 42. Both routers retained all 16 available proofs across the three runs. The 4B router retained 51 of 74 counterexamples and the 14B router retained 62. The mean gain was 4.82 percentage points. The [paired 95% bootstrap interval](results/08_routers/pair_intervals.csv) spans zero (−0.44 to 10.09 points).
 
-Holding the 14B solver fixed, swapping the 4B router for the 14B router increased strict solves from 22 to 31. Both models solved 49/100 across the full set when given both branches. They shared 37 successes. See the [routing matrix and uncertainty estimates](experiments/05_routing/README.md).
+![Crossed router and solver seeds with disproofs retained by each router](paper/figures/router_comparison.png)
 
-The two checkpoints differ in training, chat template and quantization. This comparison uses one decoding seed. Output tokens include reasoning and failed attempts and do not measure wall time or financial cost.
+The 14B router used 43.3% fewer tokens for direction selection. Including the selected solver calls, its output token total was 20.4% lower than the 4B router pipeline. These counts include reasoning and failures. They do not measure latency or monetary cost. The checkpoints also differ in training, quantization and chat template.
+
+**Feedback after a failed disproof.** On the pooled 100 items at seed 1847, the independent baseline solved 49. A failure notice solved 51, and including the prior answer and checker message solved 48. The [paired comparison](experiments/06_feedback/README.md) found no clear advantage for the additional detail.
+
+For the original 4B and 14B solver comparison at seed 1847, see [stage 05](experiments/05_routing/README.md). The 4B solver has only one seed on the extension.
 
 ## Reproduce the study
 
@@ -61,17 +70,17 @@ python -m pip install -r experiments/requirements.txt
 python reproduce.py --rebuild
 ```
 
-The rebuild updates derived files for stages 03–05. To regenerate the original four baseline figures separately, run `python paper/make_figures.py`. For fresh inference, use the [GPU guide](docs/GPU_GUIDE.md). The replay tool assembles the original file layout so that checksums embedded in the saved runs stay valid.
+The rebuild updates derived files for stages 03–08. To regenerate the original four baseline figures separately, run `python paper/make_figures.py`. For fresh inference, use the [GPU guide](docs/GPU_GUIDE.md). The replay tool assembles the original file layout so that checksums embedded in the saved runs stay valid.
 
 ## Repository map
 
 | Location | Contents |
 | --- | --- |
 | [data/](data/README.md) | The original 24 and new 76 items in JSON and CSV, including reference certificates |
-| [experiments/](experiments/) | Five numbered stages, with code, methods and results for each |
+| [experiments/](experiments/) | Eight numbered stages, with code, methods and results for each |
 | [runs/](runs/README.md) | Frozen prompts, final answers, generation metadata and configurations |
 | [results/](results/README.md) | Analysis tables, item-level outcomes and paired comparisons |
-| [paper/](paper/) | [Figures](paper/figures/) and [LaTeX results](paper/results_cross.tex) |
+| [paper/](paper/) | [Figures](paper/figures/) and [initial comparison](paper/results_cross.tex), [feedback](paper/results_feedback.tex), [seed robustness](paper/results_seeds.tex) and [router results](paper/results_routers.tex) in LaTeX |
 | [docs/](docs/GPU_GUIDE.md) | GPU workflow and fresh collection commands |
 
 On Windows, [start.cmd](start.cmd) opens the original manual interface. The saved pilot is separate from new local entries.
