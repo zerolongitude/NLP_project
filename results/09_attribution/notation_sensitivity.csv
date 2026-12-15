@@ -1,0 +1,9 @@
+seed,grading,n,p_solved,d_solved,dp_solved,route_solved,dp_minus_route
+1847,strict,76,6,26,32,31,1
+1847,normalized,76,7,26,33,32,1
+2026,strict,76,5,23,28,21,7
+2026,normalized,76,7,23,30,23,7
+42,strict,76,5,25,30,26,4
+42,normalized,76,7,25,32,28,4
+overall,strict,228,16,74,90,78,12
+overall,normalized,228,21,74,95,83,12

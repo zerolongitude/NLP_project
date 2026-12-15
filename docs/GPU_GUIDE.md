@@ -32,6 +32,30 @@ Use one writer per folder. Resume a partial job with the same command and unchan
 
 The last three bundles include the recorded predecessor logs in their own directory layout. Each collector verifies those records and checks its runtime. Leave the embedded inputs unchanged. To replay returned results, extract the new `results/` directory next to the collector in a fresh copy of its bundle and use the `report` command.
 
+## Blind100 · public-only collection
+
+Stage 10 is separate from the old replay and has **no Qwen scores** until 900 fresh calls are sealed. The CPU certificate control is not a substitute. Use the prepared [public GPU bundle](../blind100-public.zip), not the project archive; it contains only six allow-listed files, no private key, generator or per-item results. To reproduce the archive from the full repository under an unused name, use `python experiments/10_blind100/bundle.py another-public.zip`. No weights are downloaded by the collector.
+
+On the original Linux GPU machine, place `blind100-public.zip` in `/root/autodl-tmp`, with the existing `nlp-fast` environment and stage-05 weights available. Start in a fresh extraction directory; do not merge with another run. From the shell:
+
+```bash
+cd /root/autodl-tmp
+unzip -n blind100-public.zip
+cd blind100-public
+source /root/autodl-tmp/nlp-fast/bin/activate
+python -B experiments/10_blind100/collect.py plan
+python -B -u experiments/10_blind100/collect.py run --model-dir /root/autodl-tmp/models/Qwen3-14B-AWQ --run-dir returned10
+python -B experiments/10_blind100/collect.py seal --run-dir returned10
+```
+
+The unit of resume is a **completed batch**. Do not edit a partially recorded batch or rerun lost requests after looking at outputs; preserve an interrupted directory and document incomplete coverage. Never place the offline key on the collection machine or mount the project for the model. Return the **entire** `returned10/` directory (including config, batch records, start records and seal), not just the seal. Do not rename files within it or re-encode JSONL. On the offline machine place that directory at `runs/10_blind100/` in the full repository and, **from the repository root**, run:
+
+```bash
+python -B experiments/10_blind100/score.py --run-dir runs/10_blind100 --out results/10_blind100/model
+```
+
+Unsealed or incomplete records must not be opened against the key. Retain a separate copy of the seal when transferring the data; checksums detect accidental changes, not falsified provenance. The model result and the [public CPU control](../results/10_blind100/public_controls.json) have separate output paths.
+
 ## Baseline collection details
 
 Run these commands inside the extracted baselines directory.

@@ -1,0 +1,5 @@
+seed,n,no_valid_candidate,routing_loss,route_success,dp_success,no_valid_candidate_pct,routing_loss_pct,route_success_pct,dp_success_pct
+1847,76,44,1,31,32,57.895,1.316,40.789,42.105
+2026,76,48,7,21,28,63.158,9.211,27.632,36.842
+42,76,46,4,26,30,60.526,5.263,34.211,39.474
+overall,228,138,12,78,90,60.526,5.263,34.211,39.474

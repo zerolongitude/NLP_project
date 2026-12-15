@@ -1,0 +1,8 @@
+metric,estimate,lower,upper,unit,draws_used
+Prechecked DP minus DP resolution,3.509,0.877,7.018,percentage_points,50000
+Prechecked DP output tokens saved relative to DP,14.822,8.991,21.214,percent,50000
+Prechecked ROUTE minus ROUTE resolution,6.14,2.193,10.965,percentage_points,50000
+Prechecked ROUTE output tokens saved relative to ROUTE,20.745,12.833,28.88,percent,50000
+Prechecked D-only minus prechecked ROUTE resolution,0.439,-3.509,3.947,percentage_points,50000
+Prechecked D-only output tokens saved relative to prechecked ROUTE,33.323,28.715,37.647,percent,50000
+Prechecked fallback minus prechecked ROUTE resolution at up to ROUTE cost,1.82,-0.751,4.686,percentage_points,50000

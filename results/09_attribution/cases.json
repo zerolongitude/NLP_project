@@ -1,0 +1,157 @@
+[
+  {
+    "case": "wrong_direction",
+    "id": 26,
+    "seed": 1847,
+    "laws": [
+      "(a*a) = a"
+    ],
+    "lhs": "((x*w)*(w*((z*y)*w)))",
+    "rhs": "((z*y)*(z*(((x*y)*(w*w))*w)))",
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    "lhs_value": 0,
+    "rhs_value": 1,
+    "calls": {
+      "P": {
+        "choice": null,
+        "category": "unknown",
+        "finish": "stop",
+        "output_tokens": 5580,
+        "valid": false
+      },
+      "D": {
+        "choice": null,
+        "category": "valid",
+        "finish": "stop",
+        "output_tokens": 4087,
+        "valid": true
+      },
+      "ROUTE": {
+        "choice": "P",
+        "category": "route",
+        "finish": "stop",
+        "output_tokens": 4563,
+        "valid": null
+      }
+    }
+  },
+  {
+    "case": "route_at_output_limit",
+    "id": 56,
+    "seed": 2026,
+    "laws": [
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(w*(z*(((y*x)*x)*(x*x))))",
+    "rhs": "((w*w)*((z*z)*(((x*z)*((x*x)*x))*(x*x))))",
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 1,
+      "x": 1,
+      "y": 0,
+      "z": 1
+    },
+    "lhs_value": 0,
+    "rhs_value": 1,
+    "calls": {
+      "P": {
+        "choice": null,
+        "category": "unknown",
+        "finish": "stop",
+        "output_tokens": 5621,
+        "valid": false
+      },
+      "D": {
+        "choice": null,
+        "category": "valid",
+        "finish": "stop",
+        "output_tokens": 3241,
+        "valid": true
+      },
+      "ROUTE": {
+        "choice": null,
+        "category": "format",
+        "finish": "length",
+        "output_tokens": 8192,
+        "valid": null
+      }
+    }
+  },
+  {
+    "case": "route_at_output_limit",
+    "id": 56,
+    "seed": 42,
+    "laws": [
+      "(a*b) = (b*a)",
+      "(a*a) = a"
+    ],
+    "lhs": "(w*(z*(((y*x)*x)*(x*x))))",
+    "rhs": "((w*w)*((z*z)*(((x*z)*((x*x)*x))*(x*x))))",
+    "table": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": {
+      "w": 0,
+      "x": 0,
+      "y": 1,
+      "z": 0
+    },
+    "lhs_value": 1,
+    "rhs_value": 0,
+    "calls": {
+      "P": {
+        "choice": null,
+        "category": "unknown",
+        "finish": "stop",
+        "output_tokens": 6942,
+        "valid": false
+      },
+      "D": {
+        "choice": null,
+        "category": "valid",
+        "finish": "stop",
+        "output_tokens": 3797,
+        "valid": true
+      },
+      "ROUTE": {
+        "choice": null,
+        "category": "format",
+        "finish": "length",
+        "output_tokens": 8192,
+        "valid": null
+      }
+    }
+  }
+]

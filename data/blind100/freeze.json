@@ -1,0 +1,19 @@
+{
+  "version": "blind100-v1",
+  "canonicalization": "UTF-8, CRLF normalized to LF",
+  "identities": 100,
+  "pairs": 50,
+  "blocks": 25,
+  "sha256": {
+    "experiments/10_blind100/blind.py": "cb7f5cd1dc255484895595ef441addbac58f07820bb1c56d8a835a9596f8b8ad",
+    "experiments/10_blind100/verify.py": "a4f92bedf5ee208c9ff13267f3e0a002b304ff0f4c4f6a54c96b2823ddeb9c27",
+    "experiments/10_blind100/protocol.json": "890e722b7bdd818ad14a855f146ad5d87d0c93757bada11403703541b953c8b4",
+    "experiments/01_pilot/pilot.py": "1db6ea092622ce833ce7476d7a1384ae46504fe1ca0168e69f55f9ec767ad932",
+    "experiments/03_followup/extension.py": "a300d913ffbd7d4994449bdbf0ee5cbc14cc80962c5d97df4fd14ae6518eecea",
+    "experiments/01_pilot/export_dataset.py": "13f95e76b736c8c4835c8eab47828947a1a875ea97d619ca0cda09b76ba4251d",
+    "data/dataset.json": "4aebdaed21d33cf797da9ae14f25628cae450ce897a4a54ea0f74f089cc35478",
+    "data/extension76.json": "9ee13ebc11ce83dd636df632a24b93e2bbef1608802ef0e4c4cafe15371a4311",
+    "data/blind100/public/questions.json": "bacd657e12a09aeaba35063784121d613028ec754ce2ae1acf8e989f93d40765",
+    "data/blind100/private/answers.json": "494f9dc741d4b5bb087c5989f673167c6e3e5d3184592ee8196a69378499a84d"
+  }
+}

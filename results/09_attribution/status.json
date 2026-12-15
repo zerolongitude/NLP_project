@@ -1,0 +1,34 @@
+{
+  "item_runs": 228,
+  "pairs": 38,
+  "seeds": [
+    1847,
+    2026,
+    42
+  ],
+  "bootstrap_draws": 50000,
+  "bootstrap_seed": 1847,
+  "totals": {
+    "no_valid_candidate": 138,
+    "routing_loss": 12,
+    "route_success": 78,
+    "dp_success": 90,
+    "common_success": 78
+  },
+  "inputs": {
+    "data": "9ee13ebc11ce83dd636df632a24b93e2bbef1608802ef0e4c4cafe15371a4311",
+    "original_data": "4aebdaed21d33cf797da9ae14f25628cae450ce897a4a54ea0f74f089cc35478",
+    "solver_1847": "4d19d51403790dd4f45d85dbc575ae06ff84a5c3e98a8c29247928ae8b6efa54",
+    "solver_new_seeds": "af7c0e8072cafcb33d4a5170c6c0c12b2524eb7b8afc293f8ecca25df093eb72",
+    "reference_scores": "44e6dbfccaafbda86f5a98847bd5dbccf418e6b75cb3d463f126358296e43065",
+    "reference_items": "2749d58cba20a48ce19b841ee8fa7a0a9dc18aaa93c29be97df464e4dd9e5404",
+    "checker": "1db6ea092622ce833ce7476d7a1384ae46504fe1ca0168e69f55f9ec767ad932"
+  },
+  "bootstrap": "Resample complete true/false pairs including the same three recorded seeds. Intervals are conditional on the logs; the budget and coverage matches are refit in each draw.",
+  "fallback": "Attempt D once, then attempt P with probability q on failure. Cost and coverage rows are post-hoc expectations, not a per-item token cap or a deployed policy.",
+  "fallback_boundaries": "Use q=1 if DP fits below the ROUTE budget and q=0 if D already meets ROUTE coverage. Infeasible matches are excluded from that interval; draws_used reports the denominator.",
+  "oracle_path": "On a resolved item-run, use its valid logged candidate. On unresolved rows the legacy full-coverage bookkeeping charges both calls; this is not a cost lower bound.",
+  "regret": "The two-policy contrast uses only common successes. Other rows are policy-specific conditional means and should not be compared directly.",
+  "router_break_even": "Minimum randomized fallback cost at at least the observed ROUTE coverage minus the selected candidate cost. Hold choices, solver outputs, and coverage fixed. Negative values mean even free routing cannot match the comparator's tokens.",
+  "precheck": "Check one Boolean AND table, then one direct rewrite. On a verified hit, skip all LLM calls; otherwise keep the frozen policy path unchanged. CPU work is not counted as model output tokens. The older split excludes both members of every development pair."
+}

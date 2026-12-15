@@ -15,7 +15,7 @@ EXP = ROOT / "experiments"
 RUN = ROOT / "runs"
 RES = ROOT / "results"
 DATA = ROOT / "data"
-PILOT, BASE, EXTRA, BUDGET, ROUTE, FEEDBACK, SEEDS, ROUTERS = STAGES = (
+PILOT, BASE, EXTRA, BUDGET, ROUTE, FEEDBACK, SEEDS, ROUTERS, ATTRIBUTION = STAGES = (
     "01_pilot",
     "02_baselines",
     "03_followup",
@@ -24,6 +24,7 @@ PILOT, BASE, EXTRA, BUDGET, ROUTE, FEEDBACK, SEEDS, ROUTERS = STAGES = (
     "06_feedback",
     "07_seeds",
     "08_routers",
+    "09_attribution",
 )
 # These stages share a saved 14B baseline. Each collector checks the hashes
 # of its own code and inputs, so keep its original directory boundaries.
@@ -57,6 +58,17 @@ def prepare(stage, work):
     def scripts(owner, *names):
         for name in names:
             copy(EXP / owner / name, work / name)
+
+    if stage == ATTRIBUTION:
+        scripts(ATTRIBUTION, "analyse.py", "test_analyse.py")
+        copy(EXP / PILOT / "pilot.py", work / "experiments/01_pilot/pilot.py")
+        copy(DATA / "extension76.json", work / "data/extension76.json")
+        copy(DATA / "dataset.json", work / "data/dataset.json")
+        copy(RUN / ROUTE / "attempts.jsonl", work / "runs/05_routing/attempts.jsonl")
+        copy(RUN / SEEDS / "attempts.jsonl", work / "runs/07_seeds/attempts.jsonl")
+        copy(RES / SEEDS / "scores.csv", work / "results/07_seeds/scores.csv")
+        copy(RES / ROUTERS / "items.csv", work / "results/08_routers/items.csv")
+        return
 
     if stage in SUPPLEMENTS:
         runner = SUPPLEMENTS[stage][0]
@@ -136,6 +148,36 @@ def replay(stage, work, args):
     def compare(folder, *names):
         for name in names:
             same(work / folder / name, RES / stage / name)
+
+    if stage == ATTRIBUTION:
+        if args.test_runner:
+            run("test_analyse.py")
+        options = () if args.rebuild else ("--no-plot",)
+        run("analyse.py", "--project", str(work), *options)
+        compare(
+            "results/09_attribution",
+            "item_outcomes.csv",
+            "failure_summary.csv",
+            "policy_costs.csv",
+            "pair_intervals.csv",
+            "budget_comparison.csv",
+            "router_break_even.csv",
+            "failure_diagnostics.csv",
+            "notation_sensitivity.csv",
+            "precheck_policies.csv",
+            "precheck_intervals.csv",
+            "precheck_budget_comparison.csv",
+            "precheck_certificates.json",
+            "symbolic_baseline.json",
+            "cases.json",
+            "status.json",
+        )
+        if args.rebuild:
+            for stem in ("failure_decomposition", "cost_resolution", "routing_tradeoff", "router_break_even"):
+                for ext in ("png", "pdf"):
+                    name = f"paper/figures/{stem}.{ext}"
+                    copy(work / name, ROOT / name)
+        return "228 frozen item-runs, routing break-even, and checked symbolic probes"
 
     if stage in SUPPLEMENTS:
         runner, _, count, tables = SUPPLEMENTS[stage]
@@ -224,19 +266,19 @@ def main():
     parser.add_argument(
         "--rebuild",
         action="store_true",
-        help="Regenerate figures and derived tables for stages 03 through 08",
+        help="Regenerate figures and derived tables for stages 03 through 09",
     )
     parser.add_argument(
         "--bundle",
         type=Path,
         metavar="NAME.zip",
-        help="Export one GPU stage without new outputs",
+        help="Export one stage's inputs without new outputs",
     )
     args = parser.parse_args()
     if args.bundle and args.stage in ("all", "pilot"):
-        parser.error("Choose a single stage from 02 through 08 for --bundle")
+        parser.error("Choose a single stage from 02 through 09 for --bundle")
     if args.rebuild and args.stage in ("pilot", "baselines"):
-        parser.error("Use --rebuild with stages 03 through 08 or all")
+        parser.error("Use --rebuild with stages 03 through 09 or all")
     for stage in STAGES if args.stage == "all" else [CHOICES[args.stage]]:
         with tempfile.TemporaryDirectory() as folder:
             work = Path(folder)
@@ -249,6 +291,7 @@ def main():
                     EXTRA: "NLP-followup",
                     BUDGET: "budget_scale",
                     ROUTE: "qwen14_compare",
+                    ATTRIBUTION: "attribution",
                     **{key: value[1] for key, value in SUPPLEMENTS.items()},
                 }[stage]
                 content = {

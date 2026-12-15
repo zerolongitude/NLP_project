@@ -1,0 +1,282 @@
+{
+  "extension76": [
+    {
+      "id": 32,
+      "source": "and_table",
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "source": "and_table",
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "source": "and_table",
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "source": "one_rewrite",
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((z*(y*(y*(x*x))))*(w*(x*w)))",
+          "(((y*(y*(x*x)))*z)*(w*(x*w)))"
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "source": "one_rewrite",
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((((w*x)*y)*z)*((w*(x*x))*w))",
+          "(((w*(x*x))*w)*(((w*x)*y)*z))"
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "source": "and_table",
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "source": "one_rewrite",
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((x*w)*(w*((z*y)*w)))",
+          "((x*w)*(w*(((z*y)*(z*y))*w)))"
+        ]
+      }
+    },
+    {
+      "id": 50,
+      "source": "and_table",
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 56,
+      "source": "and_table",
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 59,
+      "source": "and_table",
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 65,
+      "source": "and_table",
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 71,
+      "source": "and_table",
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 77,
+      "source": "and_table",
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 81,
+      "source": "and_table",
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 85,
+      "source": "and_table",
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 97,
+      "source": "one_rewrite",
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(((x*(z*(z*w)))*z)*z)",
+          "((x*((z*(z*w))*z))*z)"
+        ]
+      }
+    },
+    {
+      "id": 100,
+      "source": "and_table",
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "original_without_development_pairs": [
+    {
+      "id": 14,
+      "source": "one_rewrite",
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((x*y)*z)",
+          "(x*(y*z))"
+        ]
+      }
+    }
+  ]
+}

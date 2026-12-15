@@ -1,0 +1,35 @@
+{
+  "version": "blind100-v1",
+  "status": "Design for a new holdout; no model outcomes are used to select questions.",
+  "question": "With a fixed token cap per identity, does disproof-first still resolve more identities than paid direction selection on matched pairs without a variable-support cue?",
+  "frame": "100 fresh statements, Q101-200. 25 blocks with one true/false pair per condition; each block has four distinct identities and two distinct left-hand shapes. This is a controlled, balanced stress test, not a prevalence estimate or a claim about unseen laws.",
+  "design": {
+    "block_counts_by_rule": {"C": 6, "A": 6, "I": 6, "AI": 7},
+    "block_counts_by_distance": {"2": 9, "3": 8, "4": 8},
+    "common_controls": "Both pairs within a block have the same law set, true shortest rewrite distance, LHS and true RHS leaf counts, and each side's sorted variable-frequency profile. Each pair shares its own LHS and its two RHS trees have exactly the same shape. Every LHS uses all four variables. The two pairs do not share a left term. For I and AI the proof RHS has one more leaf than the LHS; for C and A it has the same number. This size difference is the same for both conditions and both labels.",
+    "support_cue": "Change exactly two RHS leaves. Move a repeated variable v into the position of a singleton u, and a third, already present variable into the former position of v. Exactly u disappears; Boolean AND separates the two sides of the false identity.",
+    "matched_counts": "Transpose two unlike RHS leaves. This changes exactly two leaves as in the cue condition. True and false RHS have the same variable multiset as each other, not necessarily as the LHS under idempotence. Boolean AND cannot refute this false identity. All retained negatives have another verified two-element countermodel.",
+    "eligibility": "CI and ACI on two elements admit only AND/OR; for AC the six two-element tables are constants, AND/OR, XOR/XNOR. None distinguishes the matched-count targets. Exclude these rules from both strata, not just one. Requiring a countermodel on a two-element domain restricts the population studied. The locations of edited leaves and the availability of witnesses other than AND are not controlled.",
+    "deduplication": "Exclude the original 100 statements and internal duplicates under consistent variable renaming, reversal of the identity and whole-tree mirroring. Exclude re-used LHS tree shapes, including global mirrors, between any two new pairs and versus both old splits. Pairs share one LHS by design.",
+    "random_streams": {"block_layout": 617031, "construction": 617032, "public_order": 617033},
+    "selection": "Fixed quotas. The first candidate meeting structural, certificate and novelty tests is retained. No LLM score, response, timing, or output length is used to select questions. Do not regenerate or replace a difficult question after model outputs exist."
+  },
+  "collection_for_a_future_run": {
+    "model": "Qwen3-14B-AWQ, same checkpoint/tokenizer and thinking-enabled template as stages 05 and 07. Use one independent user message from experiments/01_pilot/pilot.py:prompt for each action, deriving the rule code from public laws only. Neither ID nor a partner question appears in the prompt. No tools, files, history, feedback or retries.",
+    "actions_in_seed_offset_order": ["ROUTE", "P", "D"],
+    "base_seeds": [1847, 2026, 42],
+    "request_seed": "base_seed + 3 * public_id + action_index",
+    "temperature": 0.6, "top_p": 0.95, "top_k": 20, "per_call_max_output_tokens": 8192,
+    "expected_independent_requests": 900,
+    "scoring": "Strict verifier, not notation repair. Count every generated output token, including thinking and failures, as in the original configuration. Freeze all 900 raw records before opening the key and comparing conditions. Missing requests are a collection failure, not license to omit cases: report incomplete coverage if they cannot be collected. Invalid routes stop."
+  },
+  "analysis": {
+    "per_item_total_output_cap": 6192,
+    "cap_source": "Twice the ceiling of the median of the eight first P/D 14B output lengths from the four original development items (seed 1847, m=3096); adopted for this new cohort after looking at older data, never estimated on the new items. This is K=1, not the original K=4 design.",
+    "policies": "DP tries D, then P only after failure; ROUTE pays the choice and tries exactly the selected candidate. D-only and PD are descriptive controls. Separate prompt calls are frozen and shared. If a full call crosses the remaining total budget it exhausts the budget with no credit; do not skip a call, use a prefix or switch after crossing it. No blind-set tuning of cutoffs or fallback probabilities.",
+    "primary": "Strict DP minus ROUTE resolution in percentage points on all 50 matched_counts identities, equally averaged over the three seeds (150 item-seed runs), at the frozen per-item cap. A positive difference supports disproof-first for this stratum; zero or negative is a valid outcome.",
+    "secondary": "Report the same DP-minus-ROUTE difference on the 50 support_cue identities and the within-block interaction (cue minus matched_counts). Report total output tokens, paired wins/losses and seed breakdowns descriptively; list unresolved certificates. Do not promote a secondary comparison if the primary is inconclusive.",
+    "uncertainty": "Paired percentile bootstrap, 50000 draws, RNG seed 1847: within each of the four rule strata resample its original number of whole blocks with replacement, retaining all four identities and all three seeds. Conditional on these rules and seeds. No 300-independent-trials assumption, seed shopping, or optional stopping.",
+    "interpretation": "A gap changing by stratum is effect modification by this targeted construction, not a pure causal attribution to variable support; surface edits and the set of countermodels also differ. This design cannot guarantee power for a few percentage points. Publish unchanged null or reversed contrasts."
+  }
+}

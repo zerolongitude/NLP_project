@@ -1,0 +1,17 @@
+metric,estimate,lower,upper,unit,draws_used
+DP minus ROUTE resolution,5.263,2.193,8.772,percentage_points,50000
+ROUTE output tokens saved,10.113,3.714,16.264,percent,50000
+DP minus ROUTE tokens per success,-795.571,-3991.637,2003.098,tokens,50000
+DP oracle-path regret per success,576.2,213.904,936.785,tokens,50000
+ROUTE oracle-path regret per success,2555.449,2209.758,2937.482,tokens,50000
+ROUTE minus D-only resolution,1.754,-3.947,7.895,percentage_points,50000
+Fallback minus ROUTE resolution at up to ROUTE output cost,3.513,-0.463,7.667,percentage_points,50000
+Fallback output tokens saved at at least ROUTE coverage,22.581,-2.374,37.599,percent,50000
+DP oracle-path regret on common successes,664.846,250.576,1067.807,tokens,50000
+ROUTE oracle-path regret on common successes,2555.449,2209.758,2937.482,tokens,50000
+ROUTE minus DP oracle-path regret on common successes,1890.603,1245.885,2571.754,tokens,50000
+DP output tokens saved relative to PD,18.116,13.49,22.714,percent,50000
+ROUTE token savings counting input and output equally,9.216,2.861,15.313,percent,50000
+Break-even router output at at least ROUTE coverage,1005.923,-165.829,2813.947,tokens_per_item_run,50000
+Observed router output,2721.439,2454.442,2999.138,tokens_per_item_run,50000
+Router output cut needed for break-even,63.037,-6.679,106.022,percent,50000

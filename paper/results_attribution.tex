@@ -1,0 +1,51 @@
+% Include with graphicx. This fragment is written for an ACL-style results section.
+\paragraph{What does a routing call buy?}
+With the same recorded candidates, disproof first (DP) and proof first (PD) solved the same 90 of 228 item--seed runs, but DP used 18.1\% fewer output tokens (95\% paired bootstrap interval [13.49, 22.71]). DP also solved more runs than ROUTE (90 versus 78; 5.26 percentage points, interval [2.19, 8.77]). ROUTE used 10.11\% fewer output tokens than DP but more calls (454 versus 382). Its total output tokens per verified solution were 22,207, compared with 21,411 for DP; the paired difference was inconclusive. Disproof alone solved 74 runs with 33.9\% fewer output tokens than ROUTE. The coverage gain of ROUTE over disproof alone was 1.75 percentage points (95\% interval [$-3.95$, $7.89$]).
+
+\paragraph{Comparison at matched expected cost.}
+After a failed disproof, a policy can attempt a proof independently with probability $q$. Its expected solves and output cost interpolate linearly between disproof only and DP. Matching the observed output cost of ROUTE in replay required $q=0.751$: the policy solved 86.0 runs in expectation, versus 78 for ROUTE ($+3.51$ percentage points; 95\% interval [$-0.46$, $7.67$]). At the coverage of ROUTE, $q=0.25$ saved 22.58\% in expectation (95\% interval [$-2.37$, $37.60$]). These are post-hoc comparisons of expected cost and coverage, not per-item budgets or an independently tuned policy. Intervals resample the 38 matched problem pairs, retaining both members and all three recorded seeds, and are conditional on the recorded generations.
+
+\paragraph{How cheap must routing be?}
+Holding each recorded choice and its selected certificate attempt fixed, the break-even routing allowance is the expected output cost of the cheapest randomized fallback that matches or exceeds ROUTE's coverage, minus the output cost of the selected certificate attempts. The pooled allowance is 1,006 output tokens per item--seed run, versus 2,721 observed: a 63.0\% reduction at the point estimate. The paired interval for the allowance is [$-166$, $2{,}814$] tokens. The estimates differ across seeds (3,124, 274, and 542); at seed 2026 disproof alone already exceeds ROUTE's coverage. Negative simulated allowances mean that even free direction selection would not beat the comparator for that resample. The allowance is an accounting counterfactual, not a generation cap: shortening a router can change its choices and coverage.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{figures/router_break_even.pdf}
+\caption{Output-token break-even for frozen ROUTE choices. (A) Moving along the line changes only the mean output cost of direction selection, holding all 78 achieved solves and selected attempts fixed. (B) The minimum-cost randomized fallback at no lower coverage gives a different allowance for each decoding seed.}
+\label{fig:router-break-even}
+\end{figure*}
+
+\paragraph{Why were solutions lost?}
+Neither logged candidate passed in 138 runs; ROUTE missed an available certificate in 12. Ten of these selected proof instead of disproof; the other two reached the routing output cap without a valid choice. On the 78 runs both policies solved, DP used 665 extra output tokens on average relative to the successful logged candidate, versus 2,555 for ROUTE. The paired difference was 1,891 tokens (95\% interval [1,246, 2,572]). Of 114 proof attempts on true items, 51 ended in format rejection and 19 hit the cap without a valid proof. Limited notation normalization raises the DP and ROUTE counts to 95 and 83, respectively, preserving the 12-run gap. For example, on Q56 at seed 2026 the router reached its 8,192-token cap, while the disproof call returned a valid countermodel in 3,241 output tokens.
+
+\paragraph{Check cheap certificates before calling the model.}
+Before every policy we apply the same precheck: try the Boolean AND table as a countermodel, then test a single legal rewrite from the left-hand side to the right. Return a checked certificate on success; otherwise use the original logged path. The precheck solved 17 of 76 distinct extension identities (13 countermodels and four proofs). It raised DP from 90 to 98 verified runs (gain of 3.51 points, 95\% interval [0.88, 7.02]) and reduced model output tokens by 14.8\% (interval [8.99\%, 21.21\%]). With the same precheck, D-only and ROUTE solved 93 and 92 runs; the paired coverage difference was inconclusive. The expected same-cost fallback advantage after prechecking was 1.82 percentage points (interval [$-0.75$, $4.69$]).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\hline
+ & \multicolumn{2}{c}{Verified runs} & \multicolumn{2}{c}{Output (M)} \\
+Policy & Base & Check & Base & Check \\
+\hline
+D-only & 74 & 93 & 1.15 & 0.92 \\
+DP & 90 & 98 & 1.93 & 1.64 \\
+ROUTE & 78 & 92 & 1.73 & 1.37 \\
+\hline
+\end{tabular}
+\caption{The same certificate precheck for all policies on 228 item--seed runs. Output counts are model tokens, in millions.}
+\label{tab:certificate-precheck}
+\end{table}
+
+\paragraph{Symbolic control and scope.}
+The AND table separates expressions with different variable sets. Extension negatives can change this set, so the gain is sensitive to the generator. On 20 older identities excluding both members of each development pair, the precheck verified only one identity and did not increase DP's coverage. This is a sensitivity check, not held-out confirmation.
+Enumerating the 16 two-element operation tables gave checked countermodels for all 38 false extension identities. A bounded bidirectional rewrite search (radius three from each endpoint) produced checked proofs for all 38 true ones. Search used only the equations and premises; reference labels were consulted afterward for verification. This result delimits the testbed: we study allocation between language-model certificate calls, not a solver that outperforms symbolic search. The frozen-log token comparisons do not measure latency or financial cost.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{figures/routing_tradeoff.pdf}
+\caption{Frozen Qwen3-14B-AWQ logs for 76 extension identities and three seeds. (A) Randomized proof fallback after a failed disproof interpolates between D-only and DP. Hollow markers match the observed cost or coverage of ROUTE in expectation. (B) Outcomes on each branch's eligible items. The ``Other'' category includes endpoint or rewrite errors, a table that does not refute the target, or an explicit unknown response.}
+\label{fig:routing-tradeoff}
+\end{figure*}

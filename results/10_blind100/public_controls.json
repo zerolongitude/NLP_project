@@ -1,0 +1,253 @@
+{
+  "inputs_sha256": {
+    "data/blind100/public/questions.json": "bacd657e12a09aeaba35063784121d613028ec754ce2ae1acf8e989f93d40765",
+    "data/dataset.json": "4aebdaed21d33cf797da9ae14f25628cae450ce897a4a54ea0f74f089cc35478",
+    "data/extension76.json": "9ee13ebc11ce83dd636df632a24b93e2bbef1608802ef0e4c4cafe15371a4311",
+    "experiments/01_pilot/pilot.py": "1db6ea092622ce833ce7476d7a1384ae46504fe1ca0168e69f55f9ec767ad932"
+  },
+  "kind": "exploratory CPU certificate controls, not Qwen predictions or the registered contrast",
+  "fit": "All 100 old identities only. Greedy marginal coverage; ties: ascending row-major binary truth table. No fit on the new split.",
+  "order": [
+    "0011",
+    "0001",
+    "1000",
+    "0101",
+    "0110",
+    "0000",
+    "0010",
+    "0100",
+    "0111",
+    "1001",
+    "1010",
+    "1011",
+    "1100",
+    "1101",
+    "1110",
+    "1111"
+  ],
+  "portfolios": {
+    "old100_calibration": {
+      "1": {
+        "identities": 100,
+        "certified": 18,
+        "table_trials": 100
+      },
+      "2": {
+        "identities": 100,
+        "certified": 31,
+        "table_trials": 182
+      },
+      "4": {
+        "identities": 100,
+        "certified": 47,
+        "table_trials": 310
+      },
+      "8": {
+        "identities": 100,
+        "certified": 50,
+        "table_trials": 513
+      },
+      "16": {
+        "identities": 100,
+        "certified": 50,
+        "table_trials": 913
+      },
+      "AND": {
+        "identities": 100,
+        "certified": 13,
+        "table_trials": 100
+      },
+      "AND_left_right": {
+        "identities": 100,
+        "certified": 37,
+        "table_trials": 256
+      },
+      "lexicographic_first4": {
+        "identities": 100,
+        "certified": 31,
+        "table_trials": 374
+      },
+      "witnesses_per_identity": {
+        "0": 50,
+        "1": 14,
+        "2": 33,
+        "4": 3
+      }
+    },
+    "blind100_public": {
+      "1": {
+        "identities": 100,
+        "certified": 17,
+        "table_trials": 100
+      },
+      "2": {
+        "identities": 100,
+        "certified": 37,
+        "table_trials": 183
+      },
+      "4": {
+        "identities": 100,
+        "certified": 50,
+        "table_trials": 303
+      },
+      "8": {
+        "identities": 100,
+        "certified": 50,
+        "table_trials": 503
+      },
+      "16": {
+        "identities": 100,
+        "certified": 50,
+        "table_trials": 903
+      },
+      "AND": {
+        "identities": 100,
+        "certified": 25,
+        "table_trials": 100
+      },
+      "AND_left_right": {
+        "identities": 100,
+        "certified": 44,
+        "table_trials": 238
+      },
+      "lexicographic_first4": {
+        "identities": 100,
+        "certified": 37,
+        "table_trials": 350
+      },
+      "witnesses_per_identity": {
+        "0": 50,
+        "1": 17,
+        "2": 15,
+        "3": 6,
+        "4": 6,
+        "5": 2,
+        "6": 4
+      }
+    },
+    "without_support_change": {
+      "1": {
+        "identities": 50,
+        "certified": 12,
+        "table_trials": 50
+      },
+      "2": {
+        "identities": 50,
+        "certified": 12,
+        "table_trials": 88
+      },
+      "4": {
+        "identities": 50,
+        "certified": 25,
+        "table_trials": 158
+      },
+      "8": {
+        "identities": 50,
+        "certified": 25,
+        "table_trials": 258
+      },
+      "16": {
+        "identities": 50,
+        "certified": 25,
+        "table_trials": 458
+      },
+      "AND": {
+        "identities": 50,
+        "certified": 0,
+        "table_trials": 50
+      },
+      "AND_left_right": {
+        "identities": 50,
+        "certified": 19,
+        "table_trials": 138
+      },
+      "lexicographic_first4": {
+        "identities": 50,
+        "certified": 12,
+        "table_trials": 200
+      },
+      "witnesses_per_identity": {
+        "0": 25,
+        "1": 17,
+        "2": 8
+      }
+    },
+    "with_support_change": {
+      "1": {
+        "identities": 50,
+        "certified": 5,
+        "table_trials": 50
+      },
+      "2": {
+        "identities": 50,
+        "certified": 25,
+        "table_trials": 95
+      },
+      "4": {
+        "identities": 50,
+        "certified": 25,
+        "table_trials": 145
+      },
+      "8": {
+        "identities": 50,
+        "certified": 25,
+        "table_trials": 245
+      },
+      "16": {
+        "identities": 50,
+        "certified": 25,
+        "table_trials": 445
+      },
+      "AND": {
+        "identities": 50,
+        "certified": 25,
+        "table_trials": 50
+      },
+      "AND_left_right": {
+        "identities": 50,
+        "certified": 25,
+        "table_trials": 100
+      },
+      "lexicographic_first4": {
+        "identities": 50,
+        "certified": 25,
+        "table_trials": 150
+      },
+      "witnesses_per_identity": {
+        "0": 25,
+        "2": 7,
+        "3": 6,
+        "4": 6,
+        "5": 2,
+        "6": 4
+      }
+    }
+  },
+  "blind_proof_hits_by_minimum_length_up_to_two": {
+    "1": 0,
+    "2": 18
+  },
+  "blind_certified_with_portfolio_and_two_step_search": {
+    "1": 35,
+    "2": 55,
+    "4": 68,
+    "8": 68,
+    "16": 68
+  },
+  "retrospective_minimum_fixed_distinct_tables": {
+    "blind100_public": {
+      "tables": 4,
+      "optimal_subsets": 4
+    },
+    "without_support_change": {
+      "tables": 3,
+      "optimal_subsets": 2
+    },
+    "with_support_change": {
+      "tables": 1,
+      "optimal_subsets": 2
+    }
+  },
+  "accounting": "Counts are verified statements, not direction guesses. Failed table attempts count. Symbolic work is not an LLM output-token or latency budget. No private IDs/labels, item-level predictions, or certificates are exported. Strata are derived from public paired statements only for aggregate reporting, never for selecting per-item probes.",
+  "interpretation": "Enumerating all 16 tables is a ceiling for two-element disproofs on any input. No success after two proof steps is not evidence of falsity. The cheap controls do not change the registered DP/ROUTE policies."
+}

@@ -1,4 +1,18 @@
-# Dataset · 100 identities in 50 matched pairs
+# Datasets · 100 evaluated identities and a separate 100-item blind test
+
+## Frozen blind test · Q101–200 (Qwen evaluation pending)
+
+[Model-free transfer control](../results/10_blind100/public_controls.json) · [Public-only GPU collection and offline scoring](../docs/GPU_GUIDE.md#blind100--public-only-collection). No private key is needed to reproduce the aggregate symbolic control.
+
+[Statement-only questions](blind100/public/questions.json) · [Frozen design and evaluation protocol](../experiments/10_blind100/protocol.json) · [Integrity manifest](blind100/freeze.json)
+
+Use **only** the public question file for collection; send one statement and one action prompt per independent call. The ID is for joining logs, not for the prompt. Do not supply the containing repository, the private key, block/partner information or previous answers to the model. Keep all answers frozen before offline unblinding. File separation is procedural, not encryption. The original nine stages and scores below do not include this holdout.
+
+There are 25 matched four-item blocks, each containing a true/false pair with a variable-support cue and another with strictly matched RHS variable counts. The two pairs share the rule, shortest proof distance, leaf counts, and variable-frequency profiles of their true statements. In both conditions the false target changes exactly two leaves of the corresponding true target, keeping the same right-hand tree. Only the false targets in the cue condition can be refuted by Boolean AND. The rules are C, A, I and AI; this is a controlled test of the cue, not a holdout of unseen law families. The primary comparison is strict disproof-first versus paid routing in the matched-count condition at 6,192 total output tokens per identity.
+
+From the repository root, `python -B experiments/10_blind100/blind.py check` regenerates the set in memory and checks the frozen files. `python -B experiments/10_blind100/verify.py --self-test` validates the delivered records and checks that damaged inputs are rejected. Neither command runs a model or changes files.
+
+## Original evaluated datasets · Q1–100
 
 [Project](../README.md) · [Manual pilot](../experiments/01_pilot/README.md) · [Extension study](../experiments/03_followup/README.md)
 

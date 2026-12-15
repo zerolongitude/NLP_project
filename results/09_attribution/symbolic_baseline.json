@@ -1,0 +1,1258 @@
+{
+  "unique_items": 76,
+  "domain_size": 2,
+  "rewrite_radius_per_endpoint": 3,
+  "proof_certificates": 38,
+  "countermodel_certificates": 38,
+  "unresolved": 0,
+  "tables_checked": 781,
+  "hybrid": {
+    "item_runs": 228,
+    "symbolic_disproofs": 114,
+    "llm_proofs": 16,
+    "llm_calls": 114,
+    "llm_output_tokens": 522169
+  },
+  "certificates": [
+    {
+      "id": 25,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "tables_checked": 7,
+      "rewrite_states": 0
+    },
+    {
+      "id": 26,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 4,
+      "rewrite_states": 0
+    },
+    {
+      "id": 27,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(((y*(z*w))*w)*(z*z))",
+          "((((y*y)*(z*w))*w)*(z*z))",
+          "(((((y*y)*(y*y))*(z*w))*w)*(z*z))",
+          "((((z*w)*((y*y)*(y*y)))*w)*(z*z))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 14953
+    },
+    {
+      "id": 28,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 4,
+      "rewrite_states": 0
+    },
+    {
+      "id": 29,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 4,
+      "rewrite_states": 0
+    },
+    {
+      "id": 30,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(((x*w)*(y*z))*(((x*x)*z)*z))",
+          "((x*w)*((y*z)*(((x*x)*z)*z)))",
+          "(x*(w*((y*z)*(((x*x)*z)*z))))",
+          "(x*(w*((y*z)*((x*x)*(z*z)))))",
+          "(x*(w*((y*z)*(x*(x*(z*z))))))",
+          "(x*(w*(y*(z*(x*(x*(z*z)))))))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 153
+    },
+    {
+      "id": 31,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "tables_checked": 7,
+      "rewrite_states": 0
+    },
+    {
+      "id": 32,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 2,
+      "rewrite_states": 0
+    },
+    {
+      "id": 33,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 6,
+      "rewrite_states": 0
+    },
+    {
+      "id": 34,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 2,
+      "rewrite_states": 0
+    },
+    {
+      "id": 35,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(y*(((z*x)*x)*(w*z)))",
+          "((y*((z*x)*x))*(w*z))",
+          "(((y*((z*x)*x))*w)*z)"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 55
+    },
+    {
+      "id": 36,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 6,
+      "rewrite_states": 0
+    },
+    {
+      "id": 37,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 2,
+      "rewrite_states": 0
+    },
+    {
+      "id": 38,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((((w*z)*w)*(x*(y*z)))*y)",
+          "((((w*z)*w)*(x*(y*(z*z))))*y)",
+          "((((w*z)*w)*((x*x)*(y*(z*z))))*y)",
+          "((((w*z)*w)*((x*(x*x))*(y*(z*z))))*y)"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 12970
+    },
+    {
+      "id": 39,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((w*x)*(w*(x*(w*y))))",
+          "((w*(x*(w*y)))*(w*x))",
+          "(((x*(w*y))*w)*(w*x))",
+          "(((x*(w*y))*w)*(x*w))",
+          "(((x*(y*w))*w)*(x*w))",
+          "((((y*w)*x)*w)*(x*w))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 52
+    },
+    {
+      "id": 40,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((z*(y*(y*(x*x))))*(w*(x*w)))",
+          "(((y*(y*(x*x)))*z)*(w*(x*w)))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 84
+    },
+    {
+      "id": 41,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((((w*x)*y)*z)*((w*(x*x))*w))",
+          "(((w*(x*x))*w)*(((w*x)*y)*z))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 954
+    },
+    {
+      "id": 42,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((x*z)*(((z*x)*x)*(y*w)))",
+          "((x*z)*((z*(x*x))*(y*w)))",
+          "((x*z)*(((z*(x*x))*(z*(x*x)))*(y*w)))",
+          "((x*z)*(((z*(x*x))*((z*z)*(x*x)))*(y*w)))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 45862
+    },
+    {
+      "id": 43,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(z*((w*(z*x))*(y*x)))",
+          "(z*(w*((z*x)*(y*x))))",
+          "((w*((z*x)*(y*x)))*z)"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 481
+    },
+    {
+      "id": 44,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((((z*w)*y)*y)*(w*(w*y)))",
+          "(((((z*w)*y)*y)*w)*(w*y))",
+          "((w*y)*((((z*w)*y)*y)*w))",
+          "((w*y)*((((w*z)*y)*y)*w))",
+          "((w*y)*((y*((w*z)*y))*w))",
+          "((w*y)*(y*(((w*z)*y)*w)))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 699
+    },
+    {
+      "id": 45,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 2,
+      "rewrite_states": 0
+    },
+    {
+      "id": 46,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((x*w)*(w*((z*y)*w)))",
+          "((x*w)*(w*(((z*y)*(z*y))*w)))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 7498
+    },
+    {
+      "id": 47,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "tables_checked": 9,
+      "rewrite_states": 0
+    },
+    {
+      "id": 48,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 4,
+      "rewrite_states": 0
+    },
+    {
+      "id": 49,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "tables_checked": 9,
+      "rewrite_states": 0
+    },
+    {
+      "id": 50,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 2,
+      "rewrite_states": 0
+    },
+    {
+      "id": 51,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 4,
+      "rewrite_states": 0
+    },
+    {
+      "id": 52,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(w*(z*(((y*x)*x)*(x*x))))",
+          "((w*w)*(z*(((y*x)*x)*(x*x))))",
+          "((w*w)*((z*z)*(((y*x)*x)*(x*x))))",
+          "((w*w)*((z*z)*(((y*x)*(x*x))*(x*x))))",
+          "((w*w)*((z*z)*(((y*x)*((x*x)*x))*(x*x))))",
+          "((w*w)*((z*z)*(((x*y)*((x*x)*x))*(x*x))))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 26211
+    },
+    {
+      "id": 53,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 4,
+      "rewrite_states": 0
+    },
+    {
+      "id": 54,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((x*((w*z)*(y*y)))*x)",
+          "(x*(x*((w*z)*(y*y))))",
+          "(x*((x*(w*z))*(y*y)))",
+          "(x*((x*(w*z))*((y*y)*y)))",
+          "(x*((x*(w*z))*(((y*y)*(y*y))*y)))",
+          "(x*((x*(w*z))*((((y*y)*(y*y))*(y*y))*y)))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 41258
+    },
+    {
+      "id": 55,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(((((w*w)*y)*w)*w)*x)",
+          "(x*((((w*w)*y)*w)*w))",
+          "(x*(((((w*w)*y)*w)*w)*((((w*w)*y)*w)*w)))",
+          "(x*(((((w*w)*y)*w)*w)*(w*(((w*w)*y)*w))))",
+          "((x*((((w*w)*y)*w)*w))*(w*(((w*w)*y)*w)))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 42872
+    },
+    {
+      "id": 56,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 2,
+      "rewrite_states": 0
+    },
+    {
+      "id": 57,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(((w*w)*((y*(z*x))*(x*y)))*x)",
+          "((((y*(z*x))*(x*y))*(w*w))*x)",
+          "((((y*(z*(x*x)))*(x*y))*(w*w))*x)",
+          "((((y*(z*(x*x)))*((x*x)*y))*(w*w))*x)",
+          "((((y*(z*(x*x)))*((x*x)*y))*w)*x)",
+          "((((y*(z*(x*x)))*((x*x)*(y*y)))*w)*x)",
+          "((((y*(z*(x*x)))*((x*(x*x))*(y*y)))*w)*x)"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 31499
+    },
+    {
+      "id": 58,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(x*(z*(y*((z*w)*z))))",
+          "((x*z)*(y*((z*w)*z)))",
+          "((x*z)*((y*y)*((z*w)*z)))",
+          "((x*z)*((y*y)*(((z*z)*w)*z)))",
+          "((x*z)*((y*y)*((z*(z*w))*z)))",
+          "((x*z)*((y*y)*((z*((z*w)*(z*w)))*z)))",
+          "((x*z)*((y*y)*(((z*z)*((z*w)*(z*w)))*z)))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 30279
+    },
+    {
+      "id": 59,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 2,
+      "rewrite_states": 0
+    },
+    {
+      "id": 60,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((w*x)*(((y*z)*y)*w))",
+          "((w*x)*((((y*y)*z)*y)*w))",
+          "(((w*x)*(w*x))*((((y*y)*z)*y)*w))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 14658
+    },
+    {
+      "id": 61,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((((x*x)*x)*(x*z))*(w*x))",
+          "((((x*x)*x)*(x*z))*(x*w))",
+          "((((x*x)*x)*(z*x))*(x*w))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 52
+    },
+    {
+      "id": 62,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 4,
+      "rewrite_states": 0
+    },
+    {
+      "id": 63,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 4,
+      "rewrite_states": 0
+    },
+    {
+      "id": 64,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((x*((w*y)*(z*z)))*(z*y))",
+          "((x*(((w*w)*y)*(z*z)))*(z*y))",
+          "((x*(((w*w)*y)*(z*(z*z))))*(z*y))",
+          "((x*(((w*w)*y)*(z*(z*(z*z)))))*(z*y))",
+          "((x*((((w*w)*w)*y)*(z*(z*(z*z)))))*(z*y))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 15869
+    },
+    {
+      "id": 65,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 2,
+      "rewrite_states": 0
+    },
+    {
+      "id": 66,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((y*x)*(((z*y)*((x*y)*z))*x))",
+          "((x*y)*(((z*y)*((x*y)*z))*x))",
+          "((x*y)*(((z*y)*((x*(y*y))*z))*x))",
+          "((x*y)*(((z*(y*y))*((x*(y*y))*z))*x))",
+          "((x*(y*y))*(((z*(y*y))*((x*(y*y))*z))*x))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 28560
+    },
+    {
+      "id": 67,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "tables_checked": 7,
+      "rewrite_states": 0
+    },
+    {
+      "id": 68,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((x*(z*w))*((z*x)*(x*(x*z))))",
+          "(((x*(z*w))*(z*x))*(x*(x*z)))",
+          "((((x*z)*w)*(z*x))*(x*(x*z)))",
+          "(((x*z)*(w*(z*x)))*(x*(x*z)))",
+          "(((x*z)*(w*(z*x)))*((x*x)*z))",
+          "((((x*z)*(w*(z*x)))*(x*x))*z)",
+          "(((x*z)*((w*(z*x))*(x*x)))*z)"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 163
+    },
+    {
+      "id": 69,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((y*((y*y)*x))*(w*((y*y)*w)))",
+          "((y*(((y*y)*y)*x))*(w*((y*y)*w)))",
+          "((y*((((y*y)*y)*y)*x))*(w*((y*y)*w)))",
+          "((y*((((y*y)*y)*y)*x))*(w*(y*w)))",
+          "((y*((((y*y)*y)*y)*x))*((w*w)*(y*w)))",
+          "((y*((((y*y)*y)*y)*(x*x)))*((w*w)*(y*w)))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 16323
+    },
+    {
+      "id": 70,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(((w*x)*(y*w))*((w*y)*y))",
+          "((w*x)*((y*w)*((w*y)*y)))",
+          "((w*x)*((y*w)*(w*(y*y))))",
+          "((w*x)*(((y*w)*w)*(y*y)))",
+          "(w*(x*(((y*w)*w)*(y*y))))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 101
+    },
+    {
+      "id": 71,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 2,
+      "rewrite_states": 0
+    },
+    {
+      "id": 72,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 6,
+      "rewrite_states": 0
+    },
+    {
+      "id": 73,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(((x*(z*x))*x)*((y*z)*x))",
+          "(((y*z)*x)*((x*(z*x))*x))",
+          "(((y*z)*x)*((x*(x*z))*x))",
+          "(((y*z)*x)*(((x*z)*x)*x))",
+          "(((z*y)*x)*(((x*z)*x)*x))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 84
+    },
+    {
+      "id": 74,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(((z*z)*(x*w))*(x*w))",
+          "((x*w)*((z*z)*(x*w)))",
+          "((x*w)*((z*z)*(w*x)))",
+          "((x*w)*(z*(z*(w*x))))",
+          "((w*x)*(z*(z*(w*x))))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 368
+    },
+    {
+      "id": 75,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "tables_checked": 9,
+      "rewrite_states": 0
+    },
+    {
+      "id": 76,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "tables_checked": 9,
+      "rewrite_states": 0
+    },
+    {
+      "id": 77,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 2,
+      "rewrite_states": 0
+    },
+    {
+      "id": 78,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((w*w)*((y*z)*(y*(x*x))))",
+          "(((w*w)*(w*w))*((y*z)*(y*(x*x))))",
+          "(((w*(w*w))*(w*w))*((y*z)*(y*(x*x))))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 11823
+    },
+    {
+      "id": 79,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 6,
+      "rewrite_states": 0
+    },
+    {
+      "id": 80,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 4,
+      "rewrite_states": 0
+    },
+    {
+      "id": 81,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 2,
+      "rewrite_states": 0
+    },
+    {
+      "id": 82,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 4,
+      "rewrite_states": 0
+    },
+    {
+      "id": 83,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(((w*y)*z)*((x*(w*w))*(z*y)))",
+          "(((w*(y*y))*z)*((x*(w*w))*(z*y)))",
+          "((((w*y)*y)*z)*((x*(w*w))*(z*y)))",
+          "((((w*y)*y)*z)*((x*w)*(z*y)))",
+          "((((w*y)*y)*z)*(x*(w*(z*y))))",
+          "((((w*y)*y)*z)*(x*((w*z)*y)))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 17490
+    },
+    {
+      "id": 84,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 4,
+      "rewrite_states": 0
+    },
+    {
+      "id": 85,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 2,
+      "rewrite_states": 0
+    },
+    {
+      "id": 86,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((x*(y*x))*(y*(z*(w*(z*w)))))",
+          "((x*(y*x))*(y*((w*(z*w))*z)))",
+          "((x*(y*x))*(((w*(z*w))*z)*y))",
+          "(((y*x)*x)*(((w*(z*w))*z)*y))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 128
+    },
+    {
+      "id": 87,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(x*((w*z)*(z*(w*x))))",
+          "(x*(((w*z)*z)*(w*x)))",
+          "((x*x)*(((w*z)*z)*(w*x)))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 17777
+    },
+    {
+      "id": 88,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(((y*(x*(w*w)))*x)*(y*z))",
+          "((((y*x)*(w*w))*x)*(y*z))",
+          "((((w*w)*(y*x))*x)*(y*z))",
+          "((y*z)*(((w*w)*(y*x))*x))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 642
+    },
+    {
+      "id": 89,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(x*((((w*((w*y)*w))*z)*z)*x))",
+          "(x*((((w*((w*(y*y))*w))*z)*z)*x))",
+          "(x*((((w*((w*(y*(y*y)))*w))*z)*z)*x))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 36550
+    },
+    {
+      "id": 90,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((y*y)*(((w*z)*(y*y))*(w*z)))",
+          "((y*y)*(((w*z)*((y*y)*(y*y)))*(w*z)))",
+          "((y*y)*((w*z)*(((y*y)*(y*y))*(w*z))))",
+          "(y*((w*z)*(((y*y)*(y*y))*(w*z))))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 24398
+    },
+    {
+      "id": 91,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 4,
+      "rewrite_states": 0
+    },
+    {
+      "id": 92,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(w*(x*((w*z)*(w*(x*z)))))",
+          "((x*((w*z)*(w*(x*z))))*w)",
+          "((((w*z)*(w*(x*z)))*x)*w)",
+          "((((w*(x*z))*(w*z))*x)*w)",
+          "((((w*(x*z))*(z*w))*x)*w)",
+          "((((w*(z*x))*(z*w))*x)*w)",
+          "(((((z*x)*w)*(z*w))*x)*w)"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 84
+    },
+    {
+      "id": 93,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "tables_checked": 9,
+      "rewrite_states": 0
+    },
+    {
+      "id": 94,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(((y*z)*z)*((x*y)*z))",
+          "(((y*z)*z)*(((x*y)*z)*((x*y)*z)))",
+          "(((y*z)*z)*((((x*x)*y)*z)*((x*y)*z)))",
+          "(((y*z)*z)*(((x*(x*y))*z)*((x*y)*z)))",
+          "(((y*z)*z)*(((x*(x*y))*z)*(x*(y*z))))",
+          "(((y*z)*z)*(((x*(x*(y*y)))*z)*(x*(y*z))))",
+          "(((y*z)*z)*((((x*(x*(y*y)))*z)*x)*(y*z)))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 43836
+    },
+    {
+      "id": 95,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "((y*((x*w)*w))*((y*x)*x))",
+          "((y*(x*(w*w)))*((y*x)*x))",
+          "(y*((x*(w*w))*((y*x)*x)))",
+          "(y*(x*((w*w)*((y*x)*x))))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 98
+    },
+    {
+      "id": 96,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(w*(z*((z*(y*w))*y)))",
+          "(w*((z*((z*(y*w))*y))*(z*((z*(y*w))*y))))",
+          "(w*((z*(((z*y)*w)*y))*(z*((z*(y*w))*y))))",
+          "(w*(z*((((z*y)*w)*y)*(z*((z*(y*w))*y)))))",
+          "(w*(z*(((((z*y)*w)*y)*z)*((z*(y*w))*y))))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 30351
+    },
+    {
+      "id": 97,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(((x*(z*(z*w)))*z)*z)",
+          "((x*((z*(z*w))*z))*z)"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 53
+    },
+    {
+      "id": 98,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "tables_checked": 9,
+      "rewrite_states": 0
+    },
+    {
+      "id": 99,
+      "verdict": "P",
+      "certificate": {
+        "steps": [
+          "(((y*x)*((x*y)*x))*(w*w))",
+          "((y*x)*(((x*y)*x)*(w*w)))",
+          "((((x*y)*x)*(w*w))*(y*x))",
+          "(((((x*y)*x)*w)*w)*(y*x))",
+          "(((((x*y)*x)*w)*w)*(x*y))",
+          "(((((y*x)*x)*w)*w)*(x*y))",
+          "((((y*(x*x))*w)*w)*(x*y))"
+        ]
+      },
+      "tables_checked": 16,
+      "rewrite_states": 567
+    },
+    {
+      "id": 100,
+      "verdict": "D",
+      "certificate": {
+        "table": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "tables_checked": 2,
+      "rewrite_states": 0
+    }
+  ]
+}
